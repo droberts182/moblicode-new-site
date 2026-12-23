@@ -449,3 +449,24 @@ p+.ticks,.ticks+p{margin-top:16px}
 .lessons .so b{color:var(--accent)}
 .lessons+p{margin-top:28px}
 @media (max-width:760px){.lessons li{grid-template-columns:1fr;padding-block:22px}}
+
+/* Hover on cards, everywhere: a small lift, a soft glow that follows the mouse, and a gentle color shift.
+   The lift uses "translate" so it never fights the scroll fade-in, which uses "transform". */
+:is(.pg-cards article,.quote,.stats div,.vs article,.faq details,.related a){position:relative;isolation:isolate;transition:translate .3s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+:is(.pg-cards article,.quote,.stats div,.vs article,.faq details,.related a)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 75%,transparent),transparent 80%)}
+:is(.pg-cards,.vs,.lessons) h3,.pg-cards p,.stats b,.faq summary,.related a,.tbl th,.tbl td,.case{transition:color .25s,background-color .25s,border-color .25s,box-shadow .3s}
+.related a{transition:translate .3s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s,box-shadow .3s}
+@media (hover:hover){
+  :is(.pg-cards article,.quote,.stats div,.vs article,.faq details,.related a):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 18px 36px -24px color-mix(in srgb,var(--accent) 70%,transparent)}
+  :is(.pg-cards article,.quote,.stats div,.vs article,.faq details,.related a):hover::before{opacity:1}
+  :is(.pg-cards article,.vs article,.lessons li):hover h3,.stats div:hover b,.faq summary:hover,.related a:hover{color:var(--accent)}
+  .pg-cards article:hover p{color:var(--ink)}
+  .tbl tbody tr:hover :is(th,td){background:color-mix(in srgb,var(--accent) 7%,transparent)}
+  .case:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 30px 60px -44px color-mix(in srgb,var(--accent) 80%,transparent)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(.pg-cards article,.quote,.stats div,.vs article):hover{translate:0 -4px}
+  .related a:hover{translate:0 -2px}
+}
+.vs .pro:hover{border-color:var(--accent)}

@@ -79,7 +79,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/site.css?v=14">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>
@@ -109,6 +109,7 @@ def page(p):
 {footer}
 <script src="/assets/traces.js?v=1" defer></script>
 <script src="/assets/reveal.js?v=1" defer></script>
+<script src="/assets/hover.js?v=1" defer></script>
 </body>
 </html>
 '''
