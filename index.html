@@ -35,7 +35,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://moblicode.com/#business", "name": "Moblicode", "url": "https://moblicode.com/", "description": "Los Angeles app developer building custom iOS and Android apps, business tools, AI features and backends. Nearly two decades of experience. Free consultation.", "telephone": "+1-747-755-1281", "email": "support@moblicode.com", "logo": "https://moblicode.com/assets/logo-trim.png", "image": "https://moblicode.com/assets/logo-trim.png", "address": {"@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Los Angeles"}, {"@type": "Place", "name": "San Fernando Valley"}, {"@type": "Country", "name": "United States"}], "sameAs": ["https://www.yelp.com/biz/moblicode-san-fernando-valley-2", "https://maps.google.com/?cid=10446737999217897795"]}</script>
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 
 <header class="nav">
   <div class="wrap">
@@ -575,22 +575,6 @@
   // Respect reduced motion for the backend diagram's moving data
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ document.querySelectorAll('.be-visual svg').forEach(s=>{ try{ s.pauseAnimations(); }catch(e){} }); }
 
-  // Fade sections in as they scroll into view
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const groups=['.proof .wrap > div','.sec-head','.case','.svc article','.be-copy > *','.be-visual','.steps li','.direct','#contactForm','footer .wrap > *'];
-    groups.forEach(sel=>{
-      let i=0, parent=null;
-      document.querySelectorAll(sel).forEach(el=>{
-        if(el.parentElement!==parent){parent=el.parentElement;i=0;}
-        el.classList.add('reveal');
-        el.style.setProperty('--d',Math.min(i++,5)*90+'ms');
-      });
-    });
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-    document.documentElement.classList.add('reveal-on');
-  }
 })();
 </script>
+<script src="/assets/reveal.js?v=1" defer></script>

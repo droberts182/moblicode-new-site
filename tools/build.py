@@ -67,7 +67,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>
@@ -95,6 +95,7 @@ def page(p):
 <section class="pg-end"><div class="wrap narrow"><h2>Tell us what you want to build.</h2><p class="lede">The first conversation is free. After it, you get a written scope and a fixed quote.</p><div class="pg-cta"><a class="btn" href="/#contact">Start a project</a></div></div></section>
 </main>
 {footer}
+<script src="/assets/reveal.js?v=1" defer></script>
 </body>
 </html>
 '''

@@ -415,3 +415,4 @@ p+.ticks,.ticks+p{margin-top:16px}
 .vs .pro{border:2px solid var(--accent)}
 .vs .pro .ticks li::before{background:var(--accent)}
 @media (max-width:760px){.vs{grid-template-columns:1fr}}
+@media print{.reveal-on .reveal{opacity:1!important;transform:none!important}}
