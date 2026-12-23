@@ -267,7 +267,7 @@ dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='A
   ('Architecture comes first','A developer decides how the app, its data and its connections fit together before AI writes anything.',''),
   ('AI helps with the routine','It speeds up first drafts and repetitive code, within the structure we’ve set.',''),
   ('Code gets reviewed','A developer reads what AI produced and corrects or rejects what isn’t right.',''),
-  ('Then it’s tested','We test the app before it reaches you, and you try a working build every two weeks.','')).replace('pg-cards','pg-cards two'))
+  ('Then it’s tested on actual devices','We run the app on real phones and tablets before it’s released, and you try a working build every two weeks.','')).replace('pg-cards','pg-cards two'))
  + sec('The same request, asked two ways', ps('AI answers the question it’s given. These examples show how much depends on who’s asking.') + table(('The goal','Someone new might ask','A developer would ask for'),
   ('Sign-in','“Add a login page”','Sign-in with password reset, limits on repeated guesses, sessions that expire, and a server that checks what each person may see'),
   ('Payments','“Let people pay by card”','Payments confirmed by the provider before an order is marked paid, no double charges on a second tap, and a way to refund'),
@@ -277,7 +277,7 @@ dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='A
   ('The right question','Knowing to ask what happens when two people book the same slot, or a payment goes through but the confirmation doesn’t.',''),
   ('A sound structure','Deciding how data and features fit together before any code is written, so the tenth feature is as easy to add as the first.',''),
   ('A critical eye','Reading what AI produced and spotting code that looks right and isn’t.',''),
-  ('Real testing','Trying old phones, weak signal, large text, odd input and people who do things in the wrong order.',''),
+  ('Testing on actual devices','Holding the app on real phones before release, including older ones, with weak signal, large text and people who do things in the wrong order.',''),
   ('Safe handling of data','Making sure one customer can never see another’s information, and that secret keys stay secret.',''),
   ('Responsibility','Being there when something breaks after launch, and understanding the code well enough to fix it.','')), True),
  faqs=[('Can I build an app myself with AI?','You can build a prototype, and sometimes a simple finished app. If it will hold customer data, take payments or run part of your business, have an experienced developer review it before launch.'),
