@@ -262,6 +262,11 @@ dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='A
   ('It’s easy to feel too sure','In a Stanford experiment, people using an AI assistant wrote less secure code and were more likely to believe it was secure. Those who trusted it less did better. <a href="https://arxiv.org/abs/2211.03622" target="_blank" rel="noopener">Read the source</a>',''),
   ('Professionals stay in charge','Researchers who watched experienced developers work with AI found that they plan first, check what comes back, and don’t consider it suited to complex tasks. <a href="https://arxiv.org/abs/2512.14012" target="_blank" rel="noopener">Read the source</a>',''))
   + '</div><p class="rated">The first study shows a link, not proof of cause, and counts code contributions, not quality. Veracode sells security tools. The Stanford experiment had 47 participants and used an older AI model.</p>', True)
+ + sec('How we use AI', ps('We use some AI, and we use it the way an experienced developer should: as a tool inside a proper engineering process, never in place of one.') + cards(
+  ('Architecture comes first','A developer decides how the app, its data and its connections fit together before AI writes anything.',''),
+  ('AI helps with the routine','It speeds up first drafts and repetitive code, within the structure we’ve set.',''),
+  ('Code gets reviewed','A developer reads what AI produced and corrects or rejects what isn’t right.',''),
+  ('Then it’s tested','We test the app before it reaches you, and you try a working build every two weeks.','')).replace('pg-cards','pg-cards two'))
  + sec('The same request, asked two ways', ps('AI answers the question it’s given. These examples show how much depends on who’s asking.') + table(('The goal','Someone new might ask','A developer would ask for'),
   ('Sign-in','“Add a login page”','Sign-in with password reset, limits on repeated guesses, sessions that expire, and a server that checks what each person may see'),
   ('Payments','“Let people pay by card”','Payments confirmed by the provider before an order is marked paid, no double charges on a second tap, and a way to refund'),
@@ -279,6 +284,6 @@ dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='A
   ('Does AI make hiring a developer cheaper?','It can shorten some of the work, especially routine code and first drafts. Planning, testing, security and store release still take time. Your quote is based on the written scope.'),
   ('Can you fix an app I made with an AI tool?','Often, yes. We review the code first, then tell you which parts can stay and which are safer to rebuild.'),
   ('Will Apple accept an app made with AI?','Using AI to help write an app isn’t a reason for rejection by itself. Apple does reject apps that are incomplete, crash, or offer little beyond a repackaged website, and it has specific rules for apps made with templates and app generators.'),
-  ('Do you use AI in your own work?','Yes, where it helps. A developer is responsible for everything that goes into your app, whoever or whatever wrote the first draft.')],
+  ('Do you use AI in your own work?','We use some AI, alongside real software architecture, code review and testing. A developer designs how your app fits together, reviews the code AI helps write, and is responsible for everything that goes into it.')],
  related=[('AI features for your app','/ai-app-development/'),('What decides the cost of an app','/faq/'),('App release','/app-store-submission/')]),
 ]
