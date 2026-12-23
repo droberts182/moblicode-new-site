@@ -22,7 +22,7 @@ EDGE = {
    ('It’s ready for new iPhones','Using Apple’s own tools the way they’re intended means yearly iOS updates are usually maintenance and not a rebuild.')) + proof('Proof you can hold: <a href="/work/mytsa/">MyTSA</a>, the official TSA app for iPhone, has been downloaded millions of times.')),
 ],
 'android-app-development': [
- ('Why experience matters more on Android', ps('Android gives you the widest reach and the most ways for an app to go wrong. Much of what separates a dependable Android app from a frustrating one never appears in a tutorial. You learn it from real phones and real users.') + two(
+ ('Why experience matters more on Android', ps('Android gives you the widest reach and the most ways for an app to go wrong. Much of what separates a dependable Android app from a frustrating one never appears in a tutorial. You learn it from real phones and real users.','Our founder has been at it since before the first Android phone went on sale, and scored in the 75th percentile in <a href="https://android-developers.googleblog.com/2008/05/android-developer-challenge-round-i.html" target="_blank" rel="noopener">Google’s first Android Developer Challenge</a> in 2008.') + two(
    ('We know where apps break','Battery savers that delay alerts, permissions that changed between versions, cameras that behave differently. We check these before your customers find them.'),
    ('Your app belongs on Android','Android owners notice an iPhone design squeezed onto their phone. We use the menus, gestures and habits they already know.'),
    ('One plan for both platforms','Because we build iPhone apps too, we design the backend and features so both apps share the work and stay in step.'),
@@ -58,7 +58,7 @@ EDGE = {
 ],
 'los-angeles-app-development': [
  ('Senior experience, without the big-agency price', ps('At a large agency, the experienced people may win the work while someone junior does it. Here, the experience is in the work itself.') + two(
-   ('A founder who builds','Moblicode was founded by a Georgia Tech graduate with a computer science background and nearly two decades in mobile development.'),
+   ('A founder who builds','Moblicode was founded by a Georgia Tech graduate with a computer science background, who scored in the 75th percentile in Google’s first Android Developer Challenge in 2008.'),
    ('A direct line','You talk to the people making your app. Questions get a real answer, often on the same call.'),
    ('Competitive, fair pricing','No layers of account management to pay for. You get a fixed quote and can see what it covers.'),
    ('The full range of skills','Design, iPhone, Android, backend, web tools and store launch, so you don’t have to assemble a team yourself.')) + proof('Clients rate us 5.0 on Google and Yelp. <a href="/reviews/">Read what they say</a>.')),
