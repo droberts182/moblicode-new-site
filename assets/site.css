@@ -424,10 +424,28 @@ p+.ticks,.ticks+p{margin-top:16px}
 @media (max-width:900px){#experience .pg-cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){#experience .pg-cards{grid-template-columns:1fr}}
 
-/* Circuit lines on inner pages: right side always, left side only where the margin is wide enough to hold them */
+/* Circuit lines on inner pages: all four corners at every size, like the homepage.
+   Wide screens: each piece is sized to fit the empty margin beside the text column.
+   Narrower screens: there is no margin, so the pieces sit in extra space above and below the text. */
 .pg-hero,.pg-end{position:relative;overflow:hidden}
 .pg-hero .wrap,.pg-end .wrap{position:relative;z-index:1}
-@media (max-width:1520px){.pg-hero .traces.tl,.pg-end .traces.bl{display:none}}
-@media (min-width:1521px){.pg-end .traces.bl{display:block}}
-@media (max-width:1520px){.pg-hero .traces.tr{top:-16px}}
-@media (max-width:760px){.pg-end .traces{width:220px;height:95px}}
+.pg-hero .traces,.pg-end .traces{display:block;height:auto;aspect-ratio:300/130;width:min(300px,calc((100vw - 920px)/2 + 6px))}
+@media (max-width:1239px){
+  .pg-hero .traces,.pg-end .traces{width:min(240px,44vw)}
+  .pg-hero .traces.tl,.pg-hero .traces.tr{top:0}
+  .pg-hero .traces.bl,.pg-hero .traces.br,.pg-end .traces{bottom:0}
+  .pg-hero{padding-block:84px 88px}
+  .pg-end{padding-bottom:88px}
+}
+@media (max-width:520px){.pg-hero{padding-block:60px 72px}.pg-end{padding-bottom:76px}}
+
+/* About page: lessons, with the heading beside its explanation on wide screens */
+.lessons{list-style:none;margin:28px 0 0;padding:0}
+.lessons li{display:grid;grid-template-columns:260px 1fr;gap:12px 40px;padding-block:26px;border-top:1px solid var(--line)}
+.lessons li:last-child{border-bottom:1px solid var(--line)}
+.lessons h3{font-size:1.12rem;line-height:1.3;text-wrap:balance}
+.lessons p{max-width:62ch}
+.lessons .so{color:var(--muted)}
+.lessons .so b{color:var(--accent)}
+.lessons+p{margin-top:28px}
+@media (max-width:760px){.lessons li{grid-template-columns:1fr;padding-block:22px}}

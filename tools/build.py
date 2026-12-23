@@ -7,7 +7,7 @@ from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE, RELATED
 from selling import EDGE, AFTER, CLOSE
 
 # The homepage’s animated circuit lines, for the top and closing section of every page.
-TRACES_TOP = '''<svg class="traces tl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 34 H120 L156 70 H250"/><circle cx="250" cy="70" r="5"/><path d="M52 0 V22 L92 62"/><circle cx="92" cy="62" r="5"/></svg><svg class="traces tr" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 34 H190 L150 74 H54"/><circle cx="54" cy="74" r="5"/></svg>'''
+TRACES_TOP = '''<svg class="traces tl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 34 H120 L156 70 H250"/><circle cx="250" cy="70" r="5"/><path d="M52 0 V22 L92 62"/><circle cx="92" cy="62" r="5"/></svg><svg class="traces tr" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 34 H190 L150 74 H54"/><circle cx="54" cy="74" r="5"/></svg><svg class="traces bl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 96 H96 L132 60 H226"/><circle cx="226" cy="60" r="5"/></svg><svg class="traces br" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 92 H200 L162 54 H78"/><circle cx="78" cy="54" r="5"/><path d="M252 130 V112 L216 76"/><circle cx="216" cy="76" r="5"/></svg>'''
 TRACES_END = '''<svg class="traces bl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 96 H96 L132 60 H226"/><circle cx="226" cy="60" r="5"/></svg><svg class="traces br" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 92 H200 L162 54 H78"/><circle cx="78" cy="54" r="5"/><path d="M252 130 V112 L216 76"/><circle cx="216" cy="76" r="5"/></svg>'''
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,7 +79,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>
