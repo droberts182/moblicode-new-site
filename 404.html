@@ -13,19 +13,51 @@
 </script>
 <meta name="robots" content="noindex">
 <style>
-  :root{--bg:#fbfbfe;--ink:#14152a;--muted:#5d6079;--accent:#5b34c9;color-scheme:light}
-  @media (prefers-color-scheme:dark){:root{--bg:#0d0e1b;--ink:#eceefa;--muted:#a2a5c0;--accent:#a68bff;color-scheme:dark}}
+  :root{--bg:#fbfbfe;--ink:#14152a;--muted:#5d6079;--accent:#5b34c9;--trace:#c9c2ea;--accent-soft:#ece7fb;--g2:#d2408e;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root{--bg:#0d0e1b;--ink:#eceefa;--muted:#a2a5c0;--accent:#a68bff;--trace:#34315a;--accent-soft:#2a2350;color-scheme:dark}}
   body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box}
   main{max-width:440px;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
   img{height:96px;width:auto}
   h1{margin:0;font-size:1.6rem}
   p{margin:0;color:var(--muted)}
   a.btn{display:inline-block;margin-top:6px;padding:12px 20px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+  /* The same circuit lines as every other page */
+  body{position:relative;overflow-x:hidden}
+  main{position:relative;z-index:1}
+.traces{position:absolute;width:300px;height:130px;pointer-events:none;z-index:0;overflow:visible}
+.traces.tl{top:14px;left:0}
+.traces.bl{bottom:6px;left:0}
+.traces.tr{top:14px;right:0}
+.traces.br{bottom:6px;right:0}
+/* below this width the text column reaches the left edge, so the left pieces would sit under the copy */
+@media (max-width:1240px){.traces.tl{display:none}}
+@media (max-width:1700px){.traces.bl{display:none}}
+@media (max-width:520px){.traces{width:220px;height:95px}}
+.traces path{stroke:var(--trace);stroke-width:1.5;fill:none}
+.traces circle{fill:var(--bg);stroke:var(--trace);stroke-width:1.5}
+.traces .spark{stroke:var(--accent);stroke-width:3;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 8px var(--accent)) drop-shadow(0 0 16px var(--g2))}
+@media (prefers-reduced-motion:no-preference){
+  .traces .spark{animation:spark 4.2s cubic-bezier(.45,0,.25,1) infinite;animation-delay:var(--delay,0s)}
+  .traces circle.lit{animation:node 4.2s ease-out infinite;animation-delay:var(--delay,0s)}
+  @keyframes spark{
+    0%{stroke-dashoffset:var(--start);opacity:0}
+    6%{opacity:1}
+    52%{opacity:1}
+    58%,100%{stroke-dashoffset:var(--end);opacity:0}
+  }
+  @keyframes node{
+    0%,50%{stroke:var(--trace);fill:var(--bg);r:5px}
+    56%{stroke:var(--accent);fill:var(--accent-soft);r:7px;filter:drop-shadow(0 0 6px var(--accent))}
+    80%,100%{stroke:var(--trace);fill:var(--bg);r:5px}
+  }
+}
 </style>
+<svg class="traces tl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 34 H120 L156 70 H250"/><circle cx="250" cy="70" r="5"/><path d="M52 0 V22 L92 62"/><circle cx="92" cy="62" r="5"/></svg><svg class="traces tr" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 34 H190 L150 74 H54"/><circle cx="54" cy="74" r="5"/></svg><svg class="traces bl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 96 H96 L132 60 H226"/><circle cx="226" cy="60" r="5"/></svg><svg class="traces br" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 92 H200 L162 54 H78"/><circle cx="78" cy="54" r="5"/><path d="M252 130 V112 L216 76"/><circle cx="216" cy="76" r="5"/></svg>
 <main>
   <img src="/assets/logo-trim.png?v=7" alt="Moblicode">
   <h1>We couldn't find that page.</h1>
   <p>It may have moved when we redesigned the site.</p>
   <a class="btn" href="/">Go to the homepage</a>
 </main>
+<script src="/assets/traces.js?v=1"></script>
 </html>

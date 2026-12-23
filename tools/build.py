@@ -6,6 +6,10 @@ from pages import PAGES, REVIEWS, sec
 from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE, RELATED
 from selling import EDGE, AFTER, CLOSE
 
+# The homepage’s animated circuit lines, for the top and closing section of every page.
+TRACES_TOP = '''<svg class="traces tl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 34 H120 L156 70 H250"/><circle cx="250" cy="70" r="5"/><path d="M52 0 V22 L92 62"/><circle cx="92" cy="62" r="5"/></svg><svg class="traces tr" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 34 H190 L150 74 H54"/><circle cx="54" cy="74" r="5"/></svg>'''
+TRACES_END = '''<svg class="traces bl" viewBox="0 0 300 130" aria-hidden="true"><path d="M0 96 H96 L132 60 H226"/><circle cx="226" cy="60" r="5"/></svg><svg class="traces br" viewBox="0 0 300 130" aria-hidden="true"><path d="M300 92 H200 L162 54 H78"/><circle cx="78" cy="54" r="5"/><path d="M252 130 V112 L216 76"/><circle cx="216" cy="76" r="5"/></svg>'''
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://moblicode.com'
 home = (ROOT / 'index.html').read_text()
@@ -75,7 +79,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=11">
+<link rel="stylesheet" href="/assets/site.css?v=12">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>
@@ -91,7 +95,7 @@ def page(p):
 <body>
 {header}
 <main id="top">
-<section class="pg-hero"><div class="wrap narrow">
+<section class="pg-hero">{TRACES_TOP}<div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>
 <h1>{p['h1']}</h1>
 <p class="lede">{p['lede']}</p>
@@ -100,9 +104,10 @@ def page(p):
 {body}
 {faq}
 {related}
-<section class="pg-end"><div class="wrap narrow"><h2>{CLOSE[slug][0]}</h2><p class="lede">{CLOSE[slug][1]}</p><div class="pg-cta"><a class="btn" href="/#contact">{CLOSE[slug][2]}</a><a class="btn line" href="tel:+17477551281">Call 747 755 1281</a></div></div></section>
+<section class="pg-end">{TRACES_END}<div class="wrap narrow"><h2>{CLOSE[slug][0]}</h2><p class="lede">{CLOSE[slug][1]}</p><div class="pg-cta"><a class="btn" href="/#contact">{CLOSE[slug][2]}</a><a class="btn line" href="tel:+17477551281">Call 747 755 1281</a></div></div></section>
 </main>
 {footer}
+<script src="/assets/traces.js?v=1" defer></script>
 <script src="/assets/reveal.js?v=1" defer></script>
 </body>
 </html>

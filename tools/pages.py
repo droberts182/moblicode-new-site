@@ -45,7 +45,7 @@ dict(slug='services', crumb='Services', title='App Development Services: iOS, An
   ('Android apps','Kotlin and Jetpack Compose apps that work across phones and tablets of every size.','/android-app-development/'),
   ('Internal business apps','Private apps and web portals that replace spreadsheets, paper forms and disconnected tools.','/business-app-development/'),
   ('AI features','Chat assistants, camera and vision features, and on-device AI, in a new app or the one you have.','/ai-app-development/'),
-  ('AI development','What an experienced developer can build with AI, and help for apps started with an AI tool.','/ai-development/'),
+  ('AI Development','What an experienced developer can build with AI, and help for apps started with an AI tool.','/ai-development/'),
   ('Backend and APIs','Databases, APIs, sign-in, notifications and admin dashboards, hosted and monitored.','/backend-development/'),
   ('Games','2.5D and 3D games for iPhone and iPad with tight, responsive controls.','/game-development/'),
   ('Release and distribution','App Store and Google Play launches, or private distribution to your own team.','/app-store-submission/')))
@@ -164,7 +164,7 @@ dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, t
  body=sec('The problem', ps('Support doesn’t only matter during office hours. Clients needed somewhere to turn at any time, a clear view of the programs available, and a way to support one another.') + shots(('wellness-3','Launch to Wellness treatment programs screen'),('wellness-2','Launch to Wellness team screen')))
  + sec('What the app does', ul('An AI chatbot that works as an on-demand, conversational mindfulness guide','A community forum where clients can support one another','Information on programs and the people behind them','A Firebase backend for sign-in, storage and live updates'), True)
  + sec('What it shows', ps('In health, an AI guide is one part of the support around a person, not a replacement for it. Here it sits beside real people and real programs. If you’re considering something similar, read <a href="/ai-app-development/">how we approach AI</a>.')),
- related=[('AI app development','/ai-app-development/'),('AI development','/ai-development/'),('Health and wellness apps','/industries/')]),
+ related=[('AI app development','/ai-app-development/'),('AI Development','/ai-development/'),('Health and wellness apps','/industries/')]),
 
 dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='Sports Recruiting App Case Study: RecruitFluency',
  desc='How a soccer recruiting platform came together: native iOS and Android apps, web dashboards, a NestJS and PostgreSQL backend and automated coach outreach.',
@@ -253,7 +253,7 @@ dict(slug='app-store-submission', crumb='App release', parents=SERVICES, service
   ('What if the app is rejected?','We read the reason, fix the problem or explain our side to the reviewer, and submit again.')],
  related=[('iOS app development','/ios-app-development/'),('Android app development','/android-app-development/'),('Internal business apps','/business-app-development/')]),
 
-dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='AI-assisted app development', title='AI App Development: Why a Developer Still Wins | Moblicode',
+dict(slug='ai-development', crumb='AI Development', parents=SERVICES, service='AI-assisted app development', title='AI Development: Why a Developer Still Wins | Moblicode',
  desc='AI can write code for anyone, but research shows experienced developers gain the most from it. See why, what goes wrong without one, and how we can help.',
  h1='AI made building apps faster. Experience makes them work.', lede='You could ask AI to build your app yourself. Or you could have someone with nearly two decades in software use the same tools for you, knowing what to ask for, what to reject and what your customers will do to it.',
  body=sec('What each can build with AI', '{{AI_TABLE}}' + ps('These are typical outcomes. A developer who doesn’t check AI’s work can ship a mess too. The difference is knowing what good looks like.'))

@@ -423,3 +423,11 @@ p+.ticks,.ticks+p{margin-top:16px}
 #experience .pg-cards{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){#experience .pg-cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){#experience .pg-cards{grid-template-columns:1fr}}
+
+/* Circuit lines on inner pages: right side always, left side only where the margin is wide enough to hold them */
+.pg-hero,.pg-end{position:relative;overflow:hidden}
+.pg-hero .wrap,.pg-end .wrap{position:relative;z-index:1}
+@media (max-width:1520px){.pg-hero .traces.tl,.pg-end .traces.bl{display:none}}
+@media (min-width:1521px){.pg-end .traces.bl{display:block}}
+@media (max-width:1520px){.pg-hero .traces.tr{top:-16px}}
+@media (max-width:760px){.pg-end .traces{width:220px;height:95px}}
