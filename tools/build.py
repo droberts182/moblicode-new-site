@@ -3,7 +3,7 @@
 Page wording lives in tools/pages.py, with the longer sections in tools/details.py. The homepage is index.html, edited by hand."""
 import datetime, html, json, pathlib, re
 from pages import PAGES, REVIEWS, sec
-from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE
+from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE, RELATED
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://moblicode.com'
@@ -29,7 +29,7 @@ def page(p):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(crumbs)]}]
     if p.get('service'):
         data.append({'@context': 'https://schema.org', '@type': 'Service', 'name': p['service'], 'description': p['desc'], 'url': url,
-                     'provider': {'@id': SITE + '/#business'}, 'areaServed': [{'@type': 'City', 'name': 'Los Angeles'}, {'@type': 'Country', 'name': 'United States'}]})
+                     'serviceType': p['service'], 'provider': {'@type': 'ProfessionalService', '@id': SITE + '/#business', 'name': 'Moblicode', 'url': SITE + '/', 'telephone': '+1-747-755-1281'}, 'areaServed': [{'@type': 'City', 'name': 'Los Angeles'}, {'@type': 'Country', 'name': 'United States'}]})
     faqs = p.get('faqs', []) + MORE_FAQ.get(slug, [])
     if faqs:
         data.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -45,7 +45,7 @@ def page(p):
     if faqs: toc.append(('questions', p.get('faq_title', 'Common questions')))
     toc = '<nav class="toc" aria-label="On this page"><b>On this page</b><ul>' + ''.join(f'<li><a href="#{a}">{t}</a></li>' for a, t in toc) + '</ul></nav>'
     faq = f'<section class="pg-sec tinted"><div class="wrap narrow"><h2 id="questions">{p.get("faq_title", "Common questions")}</h2><div class="faq">{faq_html(faqs)}</div></div></section>' if faqs else ''
-    related = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u in p.get('related', []))
+    related = ''.join(f'<li><a href="{u}">{n}</a></li>' for n, u in RELATED.get(slug, p.get('related', [])))
     related = f'<section class="pg-sec"><div class="wrap narrow"><h2>Keep reading</h2><ul class="related">{related}</ul></div></section>' if related else ''
     out = f'''<!doctype html>
 <html lang="en">
@@ -62,8 +62,12 @@ def page(p):
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(p['title'])}">
 <meta property="og:description" content="{esc(p['desc'])}">
-<meta property="og:image" content="{SITE}/assets/logo-trim.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://moblicode.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Moblicode, app developer in Los Angeles">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">

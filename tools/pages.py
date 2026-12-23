@@ -2,6 +2,9 @@
 GOOGLE = 'https://maps.google.com/?cid=10446737999217897795'
 YELP = 'https://www.yelp.com/biz/moblicode-san-fernando-valley-2'
 
+# Pixel sizes, so the page doesn’t jump while images load.
+SIZE = {'mytsa-1': (562, 800), 'mytsa-2': (589, 1200), 'wellness-2': (540, 1068), 'wellness-3': (652, 1200), 'rfx-1': (540, 1118), 'rfx-2': (667, 976), 'gravball-1': (1080, 808)}
+
 def sec(title, inner, tinted=False):
     return f'<section class="pg-sec{" tinted" if tinted else ""}"><div class="wrap narrow"><h2>{title}</h2>{inner}</div></section>'
 def ps(*t): return ''.join(f'<p>{x}</p>' for x in t)
@@ -9,7 +12,7 @@ def ul(*t): return '<ul class="ticks">' + ''.join(f'<li><span>{x}</span></li>' f
 def cards(*c):
     return '<div class="pg-cards">' + ''.join(f'<article><h3>{f"<a href={chr(34)}{u}{chr(34)}>{t}</a>" if u else t}</h3><p>{d}</p></article>' for t, d, u in c) + '</div>'
 def shots(*s):
-    return '<div class="pg-shots">' + ''.join(f'<img src="/assets/web/{f}.webp" alt="{a}" loading="lazy">' for f, a in s) + '</div>'
+    return '<div class="pg-shots">' + ''.join(f'<img src="/assets/web/{f}.webp" alt="{a}" width="{SIZE[f][0]}" height="{SIZE[f][1]}" loading="lazy">' for f, a in s) + '</div>'
 
 # Client reviews. Only real ones: copy the words exactly, and link to where they were posted.
 # To add one: quote('The exact words.', 'Name', 'Google review', GOOGLE)
@@ -29,7 +32,7 @@ WORK = [('Work', '/work/')]
 PROCESS = '<ol class="plain-steps"><li><b>Scope, week 1.</b> A call, then a written scope with features, platforms and a fixed quote.</li><li><b>Design, weeks 2–3.</b> Clickable prototypes you can hold on your own phone before any code is written.</li><li><b>Build, in two-week sprints.</b> You get a working test build at the end of every sprint.</li><li><b>Launch.</b> We prepare the store listings, submit for review and release.</li><li><b>Grow.</b> OS updates, new features and analytics after launch.</li></ol>'
 
 PAGES = [
-dict(slug='services', crumb='Services', title='App Development Services | iOS, Android, AI & Backend | Moblicode',
+dict(slug='services', crumb='Services', title='App Development Services: iOS, Android & AI | Moblicode',
  desc='iOS and Android app development, AI features, backends, games and internal business apps from one US-based team with nearly two decades of experience.',
  h1='App development services, from first sketch to store listing.',
  lede='We build high-quality iOS and Android apps and games, along with the backends, admin tools and store launches they need. One team handles all of it.',
@@ -100,7 +103,7 @@ dict(slug='ai-app-development', crumb='AI features', parents=SERVICES, service='
  related=[('iOS app development','/ios-app-development/'),('Android app development','/android-app-development/')]),
 
 dict(slug='backend-development', crumb='Backend and APIs', parents=SERVICES, service='Backend and API development', title='Mobile App Backend & API Development | Moblicode',
- desc='Databases, APIs, sign-in, push notifications and admin dashboards for iOS, Android and web apps. Built with NestJS, PostgreSQL and Firebase.',
+ desc='Mobile app backend development: databases, APIs, sign-in, push notifications and admin dashboards, built with NestJS, PostgreSQL and Firebase.',
  h1='The backend behind your app', lede='The part users never see decides whether an app is fast, safe and easy to grow. We design the database, build the API and host it.',
  body=sec('What a backend does', ps('When someone signs in on a new phone and everything is there, that’s the backend. It stores the data, decides who may see what, sends notifications and gives your team a way to manage it all.','If your app needs accounts, shared information or payments, it needs one.'))
  + sec('What we build', cards(('Database design','Clear structure from the start, in PostgreSQL or Firebase, with safe ways to change it later.',''),('APIs','Documented REST and GraphQL endpoints that your apps and partners can rely on.',''),('Sign-in and security','Apple and Google sign-in, roles, rate limits and encrypted data.',''),('Real time and offline','Live updates, push notifications and sync that catches up on its own.',''),('Admin dashboards','A web tool for your team to manage users, content and orders.',''),('Hosting','Deployed, monitored and backed up on DigitalOcean, Vercel, Firebase and others.','')), True)
@@ -108,7 +111,7 @@ dict(slug='backend-development', crumb='Backend and APIs', parents=SERVICES, ser
  faqs=[('Can you build a backend for an app we already have?','Yes, including moving from one you’ve outgrown.'),('What does hosting cost?','It depends on how many people use the app and what they store. We estimate it in the scope so it isn’t a surprise.'),('Who holds the hosting accounts?','We recommend they’re in your company’s name, with access for us, so you’re never locked out.')],
  related=[('Internal business apps','/business-app-development/'),('RecruitFluency case study','/work/recruitfluency/')]),
 
-dict(slug='game-development', crumb='Games', parents=SERVICES, service='Mobile game development', title='iPhone & iPad Game Development | Moblicode',
+dict(slug='game-development', crumb='Games', parents=SERVICES, service='Mobile game development', title='iPhone & iPad Game Development in Los Angeles | Moblicode',
  desc='2.5D and 3D game development for iPhone and iPad with SpriteKit, SceneKit and Metal. Physics, controls, art and App Store launch.',
  h1='iPhone and iPad game development', lede='Small, well-made games with controls that feel right. We handle the physics, the art direction and the App Store launch.',
  body=sec('Feel comes first', ps('Players forgive simple graphics. They don’t forgive controls that lag. We build a rough, playable version early and tune how it moves before adding levels, menus or art.','You’ll be playing it on your own device within the first sprints, which is the only honest way to find out whether it’s fun.'))
@@ -117,7 +120,7 @@ dict(slug='game-development', crumb='Games', parents=SERVICES, service='Mobile g
  faqs=[('Can you make a game for Android too?','Our game tools are Apple’s, so iPhone and iPad are where we’re strongest. If you need both, tell us early, because it changes the tools we’d choose.'),('Can you work from my sketches?','Yes. A rough sketch and a description of how it should feel is a good start.')],
  related=[('iOS app development','/ios-app-development/'),('All our work','/work/')]),
 
-dict(slug='los-angeles-app-development', crumb='Los Angeles', service='Mobile app development in Los Angeles', title='App Developer in Los Angeles & San Fernando Valley | Moblicode',
+dict(slug='los-angeles-app-development', crumb='Los Angeles', service='Mobile app development in Los Angeles', title='San Fernando Valley & Los Angeles App Developer | Moblicode',
  desc='Los Angeles app developer serving the San Fernando Valley and beyond. Native iOS and Android apps, business tools and backends. Rated 5.0 on Google.',
  h1='App development in Los Angeles and the San Fernando Valley', lede='Moblicode is a local app developer for businesses and founders across Los Angeles. You talk to the people who build your app, in your own time zone.',
  body=sec('Why work with someone local', ps('Apps go wrong in the gaps between messages. When you share a time zone, a question gets answered the same day and a misunderstanding costs an hour instead of a week.','You also get plain answers about what’s worth building. Clients mention it in our <a href="/reviews/">reviews</a>.'))
@@ -127,8 +130,8 @@ dict(slug='los-angeles-app-development', crumb='Los Angeles', service='Mobile ap
  faqs=[('Do you work with clients outside Los Angeles?','Yes, across the United States.'),('What does a first call cover?','What you want to build, who it’s for, what you’ve tried already and what a sensible first version looks like. It’s free.'),('How do I compare app developers?','Ask to try an app they’ve released, ask who will write the code, get the scope in writing, and make sure the store and hosting accounts are in your name.')],
  related=[('Our services','/services/'),('See apps we’ve built','/work/')]),
 
-dict(slug='industries', crumb='Industries', title='Industries We Build Apps For | Health, Sports, Travel | Moblicode',
- desc='App development for health and wellness, sports, travel and government, field services and startups, with examples of released apps.',
+dict(slug='industries', crumb='Industries', title='Industry Apps: Health, Sports, Travel & More | Moblicode',
+ desc='Mobile app development for health and wellness, sports, travel, government, property, retail and field services, with released apps and the rules to plan for.',
  h1='Industries we build apps for', lede='Every field has its own rules and habits. Here’s what we plan for in each, with released apps where we have them.',
  body=sec('Health and wellness', ps('People open these apps on hard days, so calm design and privacy matter more than features. We plan early for who can see what, what an AI should never answer, and how someone reaches a person. If your app will handle protected health information, raise it on the first call, because it affects hosting, contracts and cost.','See <a href="/work/launch-to-wellness/">Launch to Wellness</a>, a mental-health support app with an AI mindfulness guide.'))
  + sec('Sports and recruiting', ps('Athletes, parents, coaches and clubs each need a different view of the same information, and recruiting has contact rules that software has to respect.','See <a href="/work/recruitfluency/">RecruitFluency</a>, a soccer recruiting platform whose outreach follows NCAA contact windows.'), True)
@@ -138,13 +141,13 @@ dict(slug='industries', crumb='Industries', title='Industries We Build Apps For 
  faqs=[('My industry isn’t listed. Is that a problem?','No. We learn how your business works during the scope. What matters most is that you know your customers.')],
  related=[('Our work','/work/'),('Our services','/services/')]),
 
-dict(slug='work', crumb='Work', title='Our Work | iOS & Android App Case Studies | Moblicode',
- desc='Case studies of apps by Moblicode: MyTSA, Launch to Wellness, RecruitFluency and the iPad game Gravball HD.',
+dict(slug='work', crumb='Work', title='iOS & Android App Case Studies | Our Work | Moblicode',
+ desc='Case studies of iPhone, iPad and Android apps by Moblicode: the official MyTSA app, an AI wellness companion, a sports recruiting platform and an iPad game.',
  h1='Apps we’ve worked on', lede='A federal travel app, an AI wellness companion, a recruiting platform and a game. Each one is a different kind of problem.',
  body=sec('Case studies', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
  + sec('What clients say', '{{REVIEWS}}', True), related=[('Our services','/services/'),('Industries','/industries/')]),
 
-dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study | iOS | Moblicode',
+dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study: Official TSA iPhone App | Moblicode',
  desc='MyTSA is the official Transportation Security Administration app: checkpoint wait times, airport delays and a “Can I Bring?” search.',
  h1='MyTSA: answers for travelers, before the checkpoint', lede='The official Transportation Security Administration app for iPhone, with millions of downloads.',
  body=sec('The problem', ps('Travelers ask the same questions every day: can I bring this, how long is the line, is my airport delayed? They ask while packing, in a cab, or already in the queue, so the answer has to be quick.') + shots(('mytsa-1','MyTSA Can I Bring search on iPhone'),('mytsa-2','MyTSA checkpoint wait times on iPhone')))
@@ -152,7 +155,7 @@ dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study
  + sec('What it shows', ps('An app for the general public has no training manual. The most-asked question goes first, search accepts ordinary words, and favorite airports save people from setting things up twice. Those habits carry over to every app we build.')),
  related=[('iOS app development','/ios-app-development/'),('Travel and government apps','/industries/')]),
 
-dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, title='Launch to Wellness Case Study | AI Mental-Health App | Moblicode',
+dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, title='AI Mental-Health App Case Study: Launch to Wellness',
  desc='How an iOS and Android mental-health support app combines treatment resources, a community forum and an AI mindfulness guide.',
  h1='Launch to Wellness: support between appointments', lede='A mental-health support app for iOS and Android that connects clients with therapeutic resources and with each other.',
  body=sec('The problem', ps('Support doesn’t only matter during office hours. Clients needed somewhere to turn at any time, a clear view of the programs available, and a way to support one another.') + shots(('wellness-3','Launch to Wellness treatment programs screen'),('wellness-2','Launch to Wellness team screen')))
@@ -160,15 +163,15 @@ dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, t
  + sec('What it shows', ps('In health, an AI guide is one part of the support around a person, not a replacement for it. Here it sits beside real people and real programs. If you’re considering something similar, read <a href="/ai-app-development/">how we approach AI</a>.')),
  related=[('AI app development','/ai-app-development/'),('AI development','/ai-development/'),('Health and wellness apps','/industries/')]),
 
-dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='RecruitFluency Case Study | Sports Recruiting App | Moblicode',
- desc='A soccer recruiting platform with native iOS and Android apps, web dashboards, a NestJS and PostgreSQL backend and automated coach outreach.',
+dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='Sports Recruiting App Case Study: RecruitFluency',
+ desc='How a soccer recruiting platform came together: native iOS and Android apps, web dashboards, a NestJS and PostgreSQL backend and automated coach outreach.',
  h1='RecruitFluency: getting athletes seen by college coaches', lede='A soccer recruiting platform that connects high-school athletes with college coaches, on iPhone, Android and the web.',
  body=sec('The problem', ps('A high-school athlete may need to contact a long list of college coaches, at the right time and within strict contact rules. By hand, that’s hours of email and guesswork.') + shots(('rfx-1','RecruitFluency athlete list'),('rfx-2','RecruitFluency athlete profile')))
  + sec('What we built', ul('Native apps in SwiftUI and Jetpack Compose','A React dashboard for clubs and a Flutter admin portal','A NestJS and PostgreSQL backend hosted on DigitalOcean and Vercel','An outreach engine that emails thousands of coaches while following NCAA contact windows','Tiered subscriptions through RevenueCat'), True)
  + sec('What it shows', ps('This is what “the whole thing” looks like: two phone apps, two web tools, one backend, payments and automated email, all sharing the same data. Putting the contact rules in the backend means every app follows them without anyone having to remember.')),
  related=[('Backend development','/backend-development/'),('Sports apps','/industries/')]),
 
-dict(slug='work/gravball', crumb='Gravball HD', parents=WORK, title='Gravball HD Case Study | iPad Game Development | Moblicode',
+dict(slug='work/gravball', crumb='Gravball HD', parents=WORK, title='iPad Game Case Study: Gravball HD | Moblicode',
  desc='Gravball HD is a physics-driven iPad game with timed levels, rising difficulty and original art, running at 60 frames a second.',
  h1='Gravball HD: a physics game made for iPad', lede='An atmospheric iPad game where gravity is the challenge and every level is against the clock.',
  body=sec('The goal', ps('A game that’s easy to pick up and steadily harder to master, with controls that respond the instant you touch the screen.') + shots(('gravball-1','Gravball HD title screen on iPad')))
@@ -176,8 +179,8 @@ dict(slug='work/gravball', crumb='Gravball HD', parents=WORK, title='Gravball HD
  + sec('What it shows', ps('Games punish anything slow. The care that keeps a ball moving smoothly also keeps a long list scrolling smoothly in a business app.')),
  related=[('Game development','/game-development/'),('iOS app development','/ios-app-development/')]),
 
-dict(slug='reviews', crumb='Reviews', title='Moblicode Reviews | Rated 5.0 on Google and Yelp',
- desc='What clients say about working with Moblicode, a Los Angeles iOS and Android app developer rated 5.0 on Google and Yelp.',
+dict(slug='reviews', crumb='Reviews', title='Moblicode Reviews: Rated 5.0 on Google and Yelp',
+ desc='Read what clients say about Moblicode, a Los Angeles iOS and Android app developer rated 5.0 on Google and Yelp, with links to the original reviews.',
  h1='What clients say', lede='Real reviews from real clients, with links to the originals so you can check them.',
  body=sec('Client reviews', '{{REVIEWS}}') + sec('What clients mention', ul('Choices explained in plain language','Honest advice, including when the answer is no','Quick, friendly communication','Work delivered on time and at a fair cost','A smooth App Store launch'), True)
  + sec('Worked with us?', ps(f'A review helps other people decide. You can leave one on <a href="{GOOGLE}" target="_blank" rel="noopener">Google</a> or <a href="{YELP}" target="_blank" rel="noopener">Yelp</a>.')),
