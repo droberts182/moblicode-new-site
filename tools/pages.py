@@ -35,7 +35,7 @@ dict(slug='services', crumb='Services', title='App Development Services | iOS, A
  lede='We build high-quality iOS and Android apps and games, along with the backends, admin tools and store launches they need. One team handles all of it.',
  body=sec('Our standard', ps('Clean code, intuitive design, reliable performance and a result your business can measure. We aim for every client to be completely happy with what we deliver, and for the app to do more than they expected.','That’s why each project starts with what the app should change for you, such as more repeat orders, fewer missed appointments or less paperwork. See <a href="/why-build-a-mobile-app/">why businesses build apps</a>.'))
  + sec('What we build', cards(
-  ('iPhone and iPad apps','Native apps in Swift and SwiftUI that feel at home on Apple devices.','/ios-app-development/'),
+  ('iPhone, iPad and Mac apps','Native apps in Swift and SwiftUI that feel at home on Apple devices.','/ios-app-development/'),
   ('Android apps','Kotlin and Jetpack Compose apps that work across phones and tablets of every size.','/android-app-development/'),
   ('Internal business apps','Private apps and web portals that replace spreadsheets, paper forms and disconnected tools.','/business-app-development/'),
   ('AI features','Chat assistants, camera and vision features, and on-device AI, in a new app or the one you have.','/ai-app-development/'),
@@ -51,9 +51,9 @@ dict(slug='services', crumb='Services', title='App Development Services | iOS, A
   ('Can you take over an app someone else built?','Usually. We start by reviewing the code and the store accounts, then tell you plainly whether it’s better to repair it or rebuild parts of it.')],
  related=[('How much does it cost and how long does it take?','/faq/'),('See apps we’ve built','/work/')]),
 
-dict(slug='ios-app-development', crumb='iOS apps', parents=SERVICES, service='iOS app development', title='iOS App Development in Los Angeles | iPhone & iPad | Moblicode',
- desc='Custom iPhone and iPad app development in Swift and SwiftUI. Nearly two decades of experience, a fixed quote and a test build every two weeks.',
- h1='iPhone and iPad app development', lede='Native apps in Swift and SwiftUI, built by a team with nearly two decades of experience.',
+dict(slug='ios-app-development', crumb='iOS apps', parents=SERVICES, service='iOS app development', title='iOS & Mac App Development in Los Angeles | Moblicode',
+ desc='Custom iPhone, iPad and Mac app development in Swift and SwiftUI. Nearly two decades of experience, a fixed quote and a test build every two weeks.',
+ h1='iPhone, iPad and Mac app development', lede='Native apps in Swift and SwiftUI, built by a team with nearly two decades of experience.',
  body=sec('Why native', ps('A native app is written in Apple’s own language with Apple’s own tools. In practice that means it opens quickly, scrolls smoothly, works with the camera, notifications and Face ID without workarounds, and is ready for new versions of iOS sooner.',
   'It isn’t always the right answer. If your idea is really a website, or a simple form your staff fill in once a week, we’ll say so before you spend money on an app.'))
  + sec('What we can build into it', ul('Sign in with Apple, Google or your own company accounts','Subscriptions and in-app purchases','Push notifications that people don’t turn off','Offline use that catches up when the signal returns','Maps, location and camera features','Layouts designed for iPad, not stretched to fit it','<a href="/ai-app-development/">On-device AI</a> with Apple Foundation Models'), True)
@@ -217,7 +217,7 @@ dict(slug='why-build-a-mobile-app', crumb='Why build an app', title='Why Build a
   ('7. You meet expectations','In shopping, banking, fitness and food delivery, many customers now expect an app.',''),
   ('8. It fits how you work','A store, a clinic, a gym and a distributor each need something different. An app can be shaped around your process.',''),
   ('9. Loyalty is simple to run','Points, member tiers, referrals and app-only offers live in one place, and customers can see their progress.',''),
-  ('10. You’re ready for what’s next','An app is a base for AI features, wearables, augmented reality and offline use as your customers start to want them.','')))
+  ('10. You’re ready for what’s next','An app is a base for AI features, augmented reality and offline use as your customers start to want them.','')))
  + sec('What the numbers show', ps('One <a href="https://www.mobiloud.com/blog/ecommerce-mobile-app-statistics/" target="_blank" rel="noopener">2026 analysis by MobiLoud</a>, a company that builds shopping apps, compared app customers with mobile website customers at online stores. The main comparisons cover three brands, in wellness, fashion and cosmetics.')
   + '{{NUMBERS}}'
   + ps('Read these with some care. They come from a company that sells apps, the sample is small, and all of it is online retail. Loyal customers are also the most likely to install an app, so the app doesn’t deserve all the credit. The pattern is still useful: <b>a small group of app users can account for a large share of sales.</b>')),
