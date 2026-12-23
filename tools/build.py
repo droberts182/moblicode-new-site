@@ -3,7 +3,7 @@
 Page wording lives in tools/pages.py, with the longer sections in tools/details.py. The homepage is index.html, edited by hand."""
 import datetime, html, json, pathlib, re
 from pages import PAGES, REVIEWS, sec
-from details import MORE, MORE_FAQ
+from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://moblicode.com'
@@ -36,7 +36,7 @@ def page(p):
             {'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in faqs]})
     trail = ' <span aria-hidden="true">/</span> '.join(
         f'<a href="{u}">{n}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{n}</span>' for i, (n, u) in enumerate(crumbs))
-    body = (p['body'] + ''.join(sec(t, b) for t, b in MORE.get(slug, []))).replace('{{REVIEWS}}', REVIEWS)
+    body = (p['body'] + ''.join(sec(t, b) for t, b in MORE.get(slug, []))).replace('{{REVIEWS}}', REVIEWS).replace('{{NUMBERS}}', NUMBERS).replace('{{AI_TABLE}}', AI_TABLE)
     # Give every heading an address, and list them at the top of the page.
     toc = []
     def anchor(m):
@@ -67,7 +67,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>

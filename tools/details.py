@@ -8,7 +8,69 @@ def table(head, *rows):
     b = ''.join('<tr>' + f'<th scope="row">{r[0]}</th>' + ''.join(f'<td data-label="{l}">{x}</td>' for l, x in zip(head[1:], r[1:])) + '</tr>' for r in rows)
     return f'<div class="tbl" tabindex="0"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
+# Figures from MobiLoud's article (updated August 2026), linked on the page. Checked 2026-12-22.
+NUMBERS = table(('What was compared','App','Mobile website'),
+   ('Visits that led to a purchase, at the three brands','2.6% to 9.1%','0.2% to 1.5%'),
+   ('Customers who bought more than once in a year','60%','40%'),
+   ('Average order','10 to 50 percent higher','The baseline'),
+   ('Time spent per visit','About 5 to 7 minutes','Typically 1 to 2 minutes'),
+   ('Value of a customer over time','2.8 to 5 times higher','The baseline')) + '<div class="stats"><div><b>7–16%</b><span>of users or traffic came through the app at those three brands</span></div><div><b>15–62%</b><span>of their revenue came through it</span></div></div>'
+
+AI_TABLE = table(('','Experienced developer with AI','Someone new to it with AI'),
+   ('First version','A working draft in hours, on a structure chosen to last','A working draft in hours, on whatever structure the tool picked'),
+   ('Security','Permissions checked on the server, keys kept secret, risky code caught in review','Often looks fine while private data or keys are exposed'),
+   ('Bugs','Finds the cause, fixes it and adds a test so it stays fixed','Asks AI again, and one fix can break something else'),
+   ('Unusual situations','Plans for lost signal, double taps, refunds and bad input','Works in the demo, then surprises real users'),
+   ('Growth','Chosen to handle more users and new features','Slows down or gets harder to change as it grows'),
+   ('Connections','Links to payments, accounting and existing systems, with failures handled','Simple connections work, and failures may go unnoticed'),
+   ('App stores','Built around the review rules from the start','May meet the rules for the first time in a rejection'),
+   ('After launch','Someone understands the code and can maintain it','No one may be sure how it works'))
+
 MORE = {
+'ai-development': [
+ ('An example: a booking app', ps('Suppose you ask an AI tool for an app that lets customers book appointments. This is an illustration, not a client story.') + ps('<b>Within a day, almost anyone can have</b> a calendar, a form and a confirmation screen. It looks finished, and for a demonstration it is.') + ps('<b>An experienced developer would then ask:</b>') + ul('What if two people choose the last slot at the same moment?','Can one customer see another’s appointments by changing a number in the address?','What happens when the clocks change, or a customer is in another time zone?','If a card is charged and the connection drops, does the booking exist?','Who can cancel, until when, and does the money go back?','How do staff block out a holiday?') + ps('AI can help build the answer to every one of these. It often won’t raise them unless someone asks.')),
+ ('Where AI helps an experienced developer most', ul('Writing routine code that follows a pattern already chosen','Trying two or three approaches before settling on one','Drafting tests, which a person then checks and extends','Explaining unfamiliar code, such as an old app that needs rescuing','Moving code from an old technology to a new one, step by step','Preparing documentation') + ps('That leaves more time for the parts that decide whether an app succeeds: understanding the business, designing the experience and testing with real people.')),
+ ('Where AI still needs supervision', ps('AI tools improve quickly, and they still make mistakes that are hard to see from the outside. They can use a feature that doesn’t exist, follow advice that’s out of date, or quietly remove a safety check to make an error go away. They sound equally confident when they’re wrong.','They also don’t know what you haven’t told them. Your refund policy, the customer with the unusual contract and the law in your field all have to come from a person.')),
+ ('Signs an AI-built app needs a second look', ol('You can’t say where customer data is stored or who can read it.','Fixing one thing regularly breaks another.','There’s no copy of an earlier version to go back to.','It has only been tried by the person who made it.','It’s slower now than when you started.','Secret keys or passwords were pasted into the code or the chat.') + ps('One or two of these don’t mean starting again. They mean it’s time for a review, ideally before customers arrive.')),
+ ('How we can help with what you’ve started', cards(('Review it','We read the code, check the security basics and tell you in plain language what we find.'),('Repair it','We keep what works, replace what’s risky and add the tests that are missing.'),('Rebuild from it','Your prototype becomes the design, and we build a version made to last.'),('Release it','We get it ready for <a href="/app-store-submission/">the App Store and Google Play</a>.'))),
+ ('Building with AI, or adding AI to your app?', ps('They’re easy to confuse. <b>This page</b> is about using AI to help write software. The finished app may have no AI in it at all.','If you want your app itself to answer questions, recognize photos or make suggestions, see <a href="/ai-app-development/">AI features for your app</a>.')),
+],
+
+'why-build-a-mobile-app': [
+ ('More sales, with less friction', ps('On a phone, every extra step loses people. An app remembers who someone is, what they bought and how they pay, so a repeat order can take seconds. Face ID or a fingerprint replaces a forgotten password.','It also opens up ways to earn that are awkward on a website:') + ul('Subscriptions and memberships','Premium features that unlock with a purchase','Suggestions based on past orders','Early access and app-only prices') + ps('Digital purchases go through Apple’s or Google’s payment systems and carry a commission. Physical goods and in-person services don’t. <a href="/ios-app-development/">See how that works</a>.')),
+ ('A direct line to your customers', ps('A social media post reaches whoever the platform decides to show it to. A notification goes straight to people who have agreed to hear from you, with no advertising cost.','That permission is easy to lose. The messages that work are ones people are glad to get: an order is ready, an appointment is tomorrow, a favorite is back in stock. With permission, location can make them more relevant still, such as an offer when someone is near your store.')),
+ ('Service that feels personal', ps('An app can open on what matters to each person: their next booking, their usual order, their progress. Help can sit one tap away, with answers to common questions, a chat with your team or an <a href="/ai-app-development/">AI assistant</a> for the simple ones.','Good apps also keep working when the signal doesn’t. People can look things up or fill in a form offline, and it’s sent once they’re connected. That matters for travelers, field crews and anyone in a building with poor reception.')),
+ ('Clearer information for better decisions', ps('App analytics show how people really move through your service: what they open first, what they search for, and the step where they stop. You can see whether a change helped within days.','Collect what you’ll use, explain it plainly and let people say no. Both app stores require you to disclose what you gather, and customers notice when an app asks for more than it needs.')),
+ ('Benefits behind the scenes', ps('Some of the best returns come from apps customers never see. Booking, order tracking, stock counts and approvals can run themselves, and the office sees updates as they happen.','If that’s where your time goes, start with <a href="/business-app-development/">internal business apps</a>, which include a simple way to estimate what one is worth.')),
+ ('What an app can do in your business', table(('Type of business','Useful in an app','What to measure'),
+   ('Shops and online stores','Wish lists, reordering, trying products on with the camera','Repeat orders'),
+   ('Salons, gyms and studios','Booking, memberships, progress tracking','Missed appointments and renewals'),
+   ('Restaurants and food','Order ahead, favorites, rewards','Visits per customer'),
+   ('Education','Lessons, reminders, offline content','Lessons completed'),
+   ('Business-to-business','Client portals, project updates, approvals','Hours spent on status calls'),
+   ('Finance and health','Secure messages, monitoring, video visits','Tasks finished without a phone call')) + ps('Finance and health apps have extra legal requirements. Our <a href="/industries/">industries page</a> lists where to start.')),
+ ('Being found in the stores', ps('People search the App Store and Google Play for a solution as well as a name. A clear title, honest screenshots and good reviews can bring in customers who would never have reached your website.','A listing won’t do all the work, though. The first installs usually come from customers you already have, through a sign at the counter, a link in an email or a line on a receipt.')),
+ ('When an app isn’t the answer', ul('Customers deal with you once a year or less','Your website is slow or hard to use on a phone. Fix that first','Nobody has time to look after the app once it’s live','You want one because a competitor has one, without a clear use for it') + ps('In those cases a better website, or an existing product, will do more for less. We’d rather tell you that on a free call than build something nobody opens.')),
+],
+'app-store-submission': [
+ ('Ways to distribute privately', ps('“Private” covers several routes, and the right one depends on how many people need the app and who owns the phones.') + table(('Route','Who it suits','Good to know'),
+   ('TestFlight (Apple)','Testers and early customers','Builds expire after 90 days, so it’s for testing rather than everyday use'),
+   ('Ad hoc (Apple)','A small, known set of devices','Up to 100 of each type of device a year, each one registered first'),
+   ('Custom apps through Apple Business Manager','One company, or several named ones','Works with a standard developer account and is reviewed by Apple'),
+   ('Apple Developer Enterprise Program','Large organizations, for their own staff only','Needs 100 or more employees, and Apple decides who is accepted'),
+   ('Managed Google Play','Companies that manage their Android devices','A private listing only your organization can see'),
+   ('Direct install (Android)','Small teams and dedicated devices','No store at all, but you need a plan for updates')) + ps('People often use “ad hoc”, “in-house” and “enterprise” to mean the same thing. Apple treats them as separate programs with separate rules. For most small and medium companies, custom apps are the simplest long-term choice.')),
+ ('A launch checklist', ol('Developer accounts are open and verified in your company’s name.','The privacy policy is published at a web address.','A test account is ready, so reviewers can sign in.','People can delete their account from inside the app.','Screenshots show the real app.','Someone is ready to answer support emails.','The release date leaves room for a second review.')),
+ ('Why apps get rejected', table(('Common reason','How to avoid it'),
+   ('The reviewer couldn’t sign in','Provide a working test account and clear notes'),
+   ('The app crashed or had unfinished screens','Test the exact build you submit, on real devices'),
+   ('Digital goods sold outside the store’s payment system','Settle how you’ll charge before design begins'),
+   ('Permission requests with no clear reason','Explain why you need the camera or location, in plain words'),
+   ('Privacy answers don’t match what the app does','List every outside service the app uses, including analytics'),
+   ('It’s just a website in a wrapper','Give people something that’s better in an app'))),
+ ('A listing that gets found and installed', ps('Most people decide within seconds, from the icon, the name and the first two screenshots. Use the screenshots to show what someone gets, with a short caption on each. Put the words customers would search for in the name and subtitle, as long as they read naturally.','Reviews matter too. Ask for one right after something goes well, such as a finished order, and never in the middle of a task.')),
+ ('After release', ps('The first week tells you a lot. Watch for crashes, read every review and answer politely, even the unfair ones. A staged release on Google Play, or a phased one on the App Store, limits the damage if something slips through.','After that, plan regular updates. Both stores expect apps to keep up with new versions of their systems, and private apps need the same care. Certificates also expire, and a lapsed one can stop an in-house app from opening.')),
+],
 'services': [
  ('Which service fits your situation', table(('If you’re saying…','You probably need','Start here'),
    ('“I have an idea for an app”','A small first version on one or both platforms, with a backend if people need accounts','<a href="/faq/">Cost and planning questions</a>'),
@@ -33,6 +95,7 @@ MORE = {
  ('After launch', ps('An app is never quite finished. Apple and Google release new versions of iOS and Android every year, phones change shape, and the store rules move. An app left alone for a few years can stop working properly or be removed from the stores.','Plan for three kinds of ongoing work: <b>keeping up</b> with new versions of iOS and Android, <b>fixing</b> what real use turns up, and <b>improving</b> the features people use most. The first is unavoidable. The other two depend on your goals and budget, and it’s worth agreeing how they’ll be handled before the app goes live.'))],
 
 'ios-app-development': [
+ ('Every category, and beyond the App Store', ps('We build apps and games for iPhone and iPad in any App Store category, from health and finance to education and entertainment. Where it makes sense, the same project can reach further into Apple’s range: a quick glance on Apple Watch with watchOS, or a spatial version for Apple Vision Pro with visionOS.','Your app doesn’t have to be public either. We can put it directly on chosen devices or share it only within your company. See <a href="/app-store-submission/">release and private distribution</a>.')),
  ('What a first version should include', ps('The most common mistake in a first app is trying to launch with everything. A smaller app gets into people’s hands sooner, costs less, and tells you what to build next. A good first version has:') + ul('One job it does better than the alternatives','A way in that takes seconds, ideally with Sign in with Apple','Something useful on the first screen, before asking for permissions','A simple way to contact you when something goes wrong','Basic analytics, so the next decision is based on what people do') + ps('Things that can often wait: chat, social feeds, referral programs, dark mode variations, and settings for every preference. Each one is easy to add later if the foundation is sound.')),
  ('SwiftUI, UIKit and older code', ps('New iPhone apps are usually built with <b>SwiftUI</b>, Apple’s current way of making screens. It adapts well to different sizes, larger text and dark mode, and it lets one team cover iPhone and iPad.','Older apps were built with <b>UIKit</b>, and many are written partly in Objective-C. Those still run. If you own one, a full rewrite is rarely the only choice. New screens can be written in SwiftUI and placed inside the existing app, so you replace the old parts gradually while customers keep using it.')),
  ('Payments and Apple’s share', ps('How you charge decides which rules apply, so settle it before design starts.') + table(('What you sell','How it’s usually paid','What to know'),
@@ -45,6 +108,7 @@ MORE = {
  ('Updating an app you already have', ps('If your app is live but aging, send us its App Store link. Useful things to know before the first call:') + ul('Who holds the Apple Developer account and whether you can sign in','Whether you have the source code, and when it was last updated','Which complaints come up most in reviews','What the app connects to, such as a server, a payment provider or a booking system'))],
 
 'android-app-development': [
+ ('Everything an Android app needs', cards(('Design','Clear, attractive screens that follow Android’s conventions and carry your brand.'),('Clean structure','Kotlin and Jetpack Compose, organized so new features are easy to add.'),('Backend connection','Firebase, REST APIs or a system you already run.'),('Notifications','Timely messages that people find useful.'),('Purchases and subscriptions','One-time purchases, memberships and trials through Google Play.'),('Analytics','A clear view of what people use and where they stop.'),('Google Play optimization','A name, description and screenshots that help the right people find and install it.')) ),
  ('Android or iPhone first?', table(('Consider','Lean Android','Lean iPhone'),
    ('Your users','Mixed or international, or field teams on company-issued devices','Mostly in the United States and already on iPhones'),
    ('Devices','You want to choose affordable or rugged hardware','You want a small set of models to support'),
@@ -85,6 +149,7 @@ MORE = {
  ('A sensible way to start', ol('Pick one task that is frequent, tedious and safe to get slightly wrong.','Try it with real examples before building any screens. A few days will show whether it’s good enough.','Release it to a small group, with an easy way to report a bad answer.','Read what people ask. It will surprise you, and it will tell you what to build next.')),],
 
 'backend-development': [
+ ('The layer between your app and your data', ps('An app should never talk to a database directly. Between them sits a middle tier, the API, which checks each request, applies your rules and returns only what’s needed. It’s what lets one database safely serve an iPhone app, an Android app and a website at once.','We design the database and that middle layer together. The data stays consistent, the apps stay fast, and there’s room to grow without starting over.')),
  ('Do you need a backend?', table(('Your app…','Needs one?'),
    ('Stores notes for one person on one phone','Probably not'),
    ('Lets people sign in on more than one device','Yes'),

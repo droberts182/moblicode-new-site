@@ -32,14 +32,17 @@ PAGES = [
 dict(slug='services', crumb='Services', title='App Development Services | iOS, Android, AI & Backend | Moblicode',
  desc='iOS and Android app development, AI features, backends, games and internal business apps from one US-based team with nearly two decades of experience.',
  h1='App development services, from first sketch to store listing.',
- lede='Most projects need more than an app. They need a backend, an admin tool, a store launch and someone to keep it running. We do all of it, so you deal with one team.',
- body=sec('What we build', cards(
+ lede='We build high-quality iOS and Android apps and games, along with the backends, admin tools and store launches they need. One team handles all of it.',
+ body=sec('Our standard', ps('Clean code, intuitive design, reliable performance and a result your business can measure. We aim for every client to be completely happy with what we deliver, and for the app to do more than they expected.','That’s why each project starts with what the app should change for you, such as more repeat orders, fewer missed appointments or less paperwork. See <a href="/why-build-a-mobile-app/">why businesses build apps</a>.'))
+ + sec('What we build', cards(
   ('iPhone and iPad apps','Native apps in Swift and SwiftUI that feel at home on Apple devices.','/ios-app-development/'),
   ('Android apps','Kotlin and Jetpack Compose apps that work across phones and tablets of every size.','/android-app-development/'),
   ('Internal business apps','Private apps and web portals that replace spreadsheets, paper forms and disconnected tools.','/business-app-development/'),
   ('AI features','Chat assistants, camera and vision features, and on-device AI, in a new app or the one you have.','/ai-app-development/'),
+  ('AI development','What an experienced developer can build with AI, and help for apps started with an AI tool.','/ai-development/'),
   ('Backend and APIs','Databases, APIs, sign-in, notifications and admin dashboards, hosted and monitored.','/backend-development/'),
-  ('Games','2.5D and 3D games for iPhone and iPad with tight, responsive controls.','/game-development/')))
+  ('Games','2.5D and 3D games for iPhone and iPad with tight, responsive controls.','/game-development/'),
+  ('Release and distribution','App Store and Google Play launches, or private distribution to your own team.','/app-store-submission/')))
  + sec('How to tell which one you need', ps('<b>You’re selling to the public.</b> Start with <a href="/ios-app-development/">iOS</a>, <a href="/android-app-development/">Android</a> or both. If people need accounts, or need to see the same information on two devices, you’ll also need a <a href="/backend-development/">backend</a>.',
   '<b>You’re fixing how your team works.</b> Look at <a href="/business-app-development/">internal business apps</a>. These often don’t need to be in the public App Store at all.',
   '<b>You already have an app.</b> We can add features, bring it up to date with current iOS and Android versions, or add <a href="/ai-app-development/">AI</a> where it earns its place.'), True)
@@ -155,7 +158,7 @@ dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, t
  body=sec('The problem', ps('Support doesn’t only matter during office hours. Clients needed somewhere to turn at any time, a clear view of the programs available, and a way to support one another.') + shots(('wellness-3','Launch to Wellness treatment programs screen'),('wellness-2','Launch to Wellness team screen')))
  + sec('What the app does', ul('An AI chatbot that works as an on-demand, conversational mindfulness guide','A community forum where clients can support one another','Information on programs and the people behind them','A Firebase backend for sign-in, storage and live updates'), True)
  + sec('What it shows', ps('In health, an AI guide is one part of the support around a person, not a replacement for it. Here it sits beside real people and real programs. If you’re considering something similar, read <a href="/ai-app-development/">how we approach AI</a>.')),
- related=[('AI app development','/ai-app-development/'),('Health and wellness apps','/industries/')]),
+ related=[('AI app development','/ai-app-development/'),('AI development','/ai-development/'),('Health and wellness apps','/industries/')]),
 
 dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='RecruitFluency Case Study | Sports Recruiting App | Moblicode',
  desc='A soccer recruiting platform with native iOS and Android apps, web dashboards, a NestJS and PostgreSQL backend and automated coach outreach.',
@@ -200,4 +203,56 @@ dict(slug='faq', crumb='FAQ', title='App Development FAQ: Cost, Timeline & Proce
   ('What happens after launch?','iOS and Android change every year, so apps need regular updates. We can keep yours current and add features as you learn what users want.'),
   ('Do I need an app, or would a website do?','If people will use it occasionally, a website is often enough. Apps are better for frequent use, notifications, the camera or working offline.')],
  faq_title='Timelines, ownership and approval', related=[('Our services','/services/'),('App development in Los Angeles','/los-angeles-app-development/')]),
+
+dict(slug='why-build-a-mobile-app', crumb='Why build an app', title='Why Build a Mobile App? 10 Business Benefits | Moblicode',
+ desc='Ten reasons businesses build mobile apps, from repeat customers and faster checkout to smoother operations, with real numbers and when not to build one.',
+ h1='Why build a mobile app for your business?', lede='An app gives your customers a faster way to buy, book and get help, and gives you a direct line back to them. Here’s what that can do for a business, and how to tell whether it’s right for yours.',
+ body=sec('Ten reasons businesses build an app', cards(
+  ('1. Customers come back more often','Notifications, saved favorites and easy reordering give people a reason to return. Keeping a customer usually costs less than finding a new one.',''),
+  ('2. Buying is easier','Saved details, Apple Pay and Google Pay turn a long checkout into a tap or two, so fewer people give up halfway.',''),
+  ('3. Your brand stays in view','Your icon sits on the home screen, where people see it every day without you paying for an ad.',''),
+  ('4. Service is open all day','Booking, order tracking, answers and support are available whenever a customer needs them.',''),
+  ('5. You learn what customers want','See which features people use, what they look for and where they give up, then improve the right things.',''),
+  ('6. Your team works faster','Staff apps for field work, stock, scheduling and sales replace paper and double entry.',''),
+  ('7. You meet expectations','In shopping, banking, fitness and food delivery, many customers now expect an app.',''),
+  ('8. It fits how you work','A store, a clinic, a gym and a distributor each need something different. An app can be shaped around your process.',''),
+  ('9. Loyalty is simple to run','Points, member tiers, referrals and app-only offers live in one place, and customers can see their progress.',''),
+  ('10. You’re ready for what’s next','An app is a base for AI features, wearables, augmented reality and offline use as your customers start to want them.','')))
+ + sec('What the numbers show', ps('One <a href="https://www.mobiloud.com/blog/ecommerce-mobile-app-statistics/" target="_blank" rel="noopener">2026 analysis by MobiLoud</a>, a company that builds shopping apps, compared app customers with mobile website customers at online stores. The main comparisons cover three brands, in wellness, fashion and cosmetics.')
+  + '{{NUMBERS}}'
+  + ps('Read these with some care. They come from a company that sells apps, the sample is small, and all of it is online retail. Loyal customers are also the most likely to install an app, so the app doesn’t deserve all the credit. The pattern is still useful: <b>a small group of app users can account for a large share of sales.</b>')),
+ faqs=[('Is an app better than a website?','They do different jobs. A website is how new people find you. An app is for people who come back. Most businesses need a good website first.'),
+  ('How many customers will install it?','Usually a minority, and often your best ones. Plan the app around what those regulars do most.'),
+  ('Can a small business benefit from an app?','Yes, if customers return often or your team loses hours to paperwork. If neither is true, we’ll tell you.'),
+  ('How do I know whether it’s working?','Choose one or two measures before you build, such as repeat orders, missed appointments or hours of data entry. Record where you are today, then compare after launch.')],
+ related=[('What decides the cost of an app','/faq/'),('Internal business apps','/business-app-development/'),('Our services','/services/')]),
+
+dict(slug='app-store-submission', crumb='App release', parents=SERVICES, service='App Store and Google Play submission and private distribution', title='App Store & Google Play Submission, Private Apps | Moblicode',
+ desc='We release your app on the App Store and Google Play, or privately to your own team through ad hoc and in-house distribution. Listings, review and updates.',
+ h1='App Store, Google Play and private app distribution', lede='We take your app from finished build to people’s phones, whether that’s the public stores or only the devices your company owns.',
+ body=sec('Public or private?', ps('<b>Public release</b> puts your app on the Apple App Store and Google Play, where anyone can find it. It suits customer apps and games.','<b>Private distribution</b> gets your app to chosen people without a public listing. It suits staff tools, client pilots and apps built for one organization.','Some projects use both: a public app for customers and a private one for the team that serves them.'))
+ + sec('What we handle', ul('Setting up developer accounts in your company’s name','Store name, description, keywords and category','Screenshots for each device size','Privacy answers, age ratings and permission explanations','Certificates and signing, which prove the app comes from you','Submission, and replies to reviewers','Staged release and a check on crashes in the first days','Updates after launch')),
+ faqs=[('Does a private app still need Apple’s approval?','It depends on the route. Custom apps through Apple Business Manager are reviewed by Apple. Ad hoc and in-house enterprise builds aren’t, but they have limits on who can install them.'),
+  ('Can you submit an app someone else built?','Yes, if you have the source code or a properly signed build and access to the store account. We check it against the current rules first.'),
+  ('Whose name appears as the seller?','The name on the developer account. That’s a good reason for the account to belong to your company.'),
+  ('What if the app is rejected?','We read the reason, fix the problem or explain our side to the reviewer, and submit again.')],
+ related=[('iOS app development','/ios-app-development/'),('Android app development','/android-app-development/'),('Internal business apps','/business-app-development/')]),
+
+dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='AI-assisted app development', title='AI Development: Expert vs. Beginner With AI | Moblicode',
+ desc='AI can write code for anyone. See what an experienced developer builds with it, what a beginner usually ends up with, and how to rescue an AI-built app.',
+ h1='AI development: the same tools, very different results', lede='Anyone can now describe an app and watch AI write it. Turning that into something safe, reliable and ready for customers still takes someone who knows what to ask for and how to check the answer.',
+ body=sec('What each can build with AI', '{{AI_TABLE}}' + ps('These are typical outcomes. Some beginners go on to build excellent software, and an expert who doesn’t check AI’s work can ship a mess. The difference is knowing what good looks like.'))
+ + sec('What beginners can do well with AI', ps('Quite a lot, and we encourage it. If you’re new to this, AI is a very good way to:') + ul('Turn an idea into a clickable demo you can show people','Build a simple website or a calculator','Make a small tool for yourself, where a mistake costs nothing','Learn how software fits together','Work out what you want before paying anyone') + ps('A rough AI-built demo is one of the most useful things you can bring to a first call. It answers questions a written description can’t.'))
+ + sec('What an experienced developer adds', cards(
+  ('The right question','Knowing to ask what happens when two people book the same slot, or a payment goes through but the confirmation doesn’t.',''),
+  ('A sound structure','Deciding how data and features fit together before any code is written, so the tenth feature is as easy to add as the first.',''),
+  ('A critical eye','Reading what AI produced and spotting code that looks right and isn’t.',''),
+  ('Real testing','Trying old phones, weak signal, large text, odd input and people who do things in the wrong order.',''),
+  ('Safe handling of data','Making sure one customer can never see another’s information, and that secret keys stay secret.',''),
+  ('Responsibility','Being there when something breaks after launch, and understanding the code well enough to fix it.',''))),
+ faqs=[('Can I build an app myself with AI?','You can build a prototype, and sometimes a simple finished app. If it will hold customer data, take payments or run part of your business, have an experienced developer review it before launch.'),
+  ('Does AI make hiring a developer cheaper?','It can shorten some of the work, especially routine code and first drafts. Planning, testing, security and store release still take time. Your quote is based on the written scope.'),
+  ('Can you fix an app I made with an AI tool?','Often, yes. We review the code first, then tell you which parts can stay and which are safer to rebuild.'),
+  ('Do you use AI in your own work?','Yes, where it helps. A developer is responsible for everything that goes into your app, whoever or whatever wrote the first draft.')],
+ related=[('AI features for your app','/ai-app-development/'),('What decides the cost of an app','/faq/'),('App release','/app-store-submission/')]),
 ]

@@ -401,3 +401,17 @@ p+.ticks,.ticks+p{margin-top:16px}
 .tbl td{margin-top:8px}
 .tbl td::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:var(--ink)}
 }
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.stats div{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.stats b{font-family:var(--display);font-size:2rem;letter-spacing:-.02em;color:var(--accent)}
+.stats span{font-size:.94rem;color:var(--muted)}
+.stats+p{margin-top:20px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+#why .pg-cards{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){#why .pg-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){#why .pg-cards{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vs article{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.vs .pro{border:2px solid var(--accent)}
+.vs .pro .ticks li::before{background:var(--accent)}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
