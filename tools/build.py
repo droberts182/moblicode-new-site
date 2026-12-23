@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Builds every page except the homepage, plus sitemap.xml.  Run:  python3 tools/build.py
-Page wording lives in tools/pages.py, with the longer sections in tools/details.py. The homepage is index.html, edited by hand."""
+Page wording lives in tools/pages.py, with the longer sections in tools/details.py and the experience and closing offers in tools/selling.py. The homepage is index.html, edited by hand."""
 import datetime, html, json, pathlib, re
 from pages import PAGES, REVIEWS, sec
 from details import MORE, MORE_FAQ, NUMBERS, AI_TABLE, RELATED
+from selling import EDGE, AFTER, CLOSE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://moblicode.com'
@@ -36,6 +37,9 @@ def page(p):
             {'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': plain(a)}} for q, a in faqs]})
     trail = ' <span aria-hidden="true">/</span> '.join(
         f'<a href="{u}">{n}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{n}</span>' for i, (n, u) in enumerate(crumbs))
+    parts = p['body'].split('</section>')
+    n = AFTER.get(slug, 1)
+    p['body'] = '</section>'.join(parts[:n]) + '</section>' + ''.join(sec(t, b) for t, b in EDGE.get(slug, [])) + '</section>'.join(parts[n:])
     body = (p['body'] + ''.join(sec(t, b) for t, b in MORE.get(slug, []))).replace('{{REVIEWS}}', REVIEWS).replace('{{NUMBERS}}', NUMBERS).replace('{{AI_TABLE}}', AI_TABLE)
     # Give every heading an address, and list them at the top of the page.
     toc = []
@@ -71,7 +75,7 @@ def page(p):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 {chr(10).join(ld(d) for d in data)}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CW7S22WVKR"></script>
 <script>
@@ -96,7 +100,7 @@ def page(p):
 {body}
 {faq}
 {related}
-<section class="pg-end"><div class="wrap narrow"><h2>Tell us what you want to build.</h2><p class="lede">Our prices are competitive and fair, and the first conversation is free. After it, you get a written scope and a fixed quote.</p><div class="pg-cta"><a class="btn" href="/#contact">Start a project</a></div></div></section>
+<section class="pg-end"><div class="wrap narrow"><h2>{CLOSE[slug][0]}</h2><p class="lede">{CLOSE[slug][1]}</p><div class="pg-cta"><a class="btn" href="/#contact">{CLOSE[slug][2]}</a><a class="btn line" href="tel:+17477551281">Call 747 755 1281</a></div></div></section>
 </main>
 {footer}
 <script src="/assets/reveal.js?v=1" defer></script>

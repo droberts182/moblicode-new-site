@@ -419,3 +419,7 @@ p+.ticks,.ticks+p{margin-top:16px}
 .foot-brand{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 @media (max-width:359px){.proof .wrap{grid-template-columns:1fr}}
 @media (min-width:700px){.two-up .pg-cards,.pg-cards.two{grid-template-columns:1fr 1fr}}
+.proof-line{margin-top:20px!important;padding:16px 20px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 12px 12px 0}
+#experience .pg-cards{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){#experience .pg-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){#experience .pg-cards{grid-template-columns:1fr}}
