@@ -1,0 +1,203 @@
+"""The wording of every page except the homepage."""
+GOOGLE = 'https://maps.google.com/?cid=10446737999217897795'
+YELP = 'https://www.yelp.com/biz/moblicode-san-fernando-valley-2'
+
+def sec(title, inner, tinted=False):
+    return f'<section class="pg-sec{" tinted" if tinted else ""}"><div class="wrap narrow"><h2>{title}</h2>{inner}</div></section>'
+def ps(*t): return ''.join(f'<p>{x}</p>' for x in t)
+def ul(*t): return '<ul class="ticks">' + ''.join(f'<li><span>{x}</span></li>' for x in t) + '</ul>'
+def cards(*c):
+    return '<div class="pg-cards">' + ''.join(f'<article><h3>{f"<a href={chr(34)}{u}{chr(34)}>{t}</a>" if u else t}</h3><p>{d}</p></article>' for t, d, u in c) + '</div>'
+def shots(*s):
+    return '<div class="pg-shots">' + ''.join(f'<img src="/assets/web/{f}.webp" alt="{a}" loading="lazy">' for f, a in s) + '</div>'
+
+# Client reviews. Only real ones: copy the words exactly, and link to where they were posted.
+# To add one: quote('The exact words.', 'Name', 'Google review', GOOGLE)
+def quote(words, who, where, link):
+    return f'<figure class="quote"><blockquote>“{words}”</blockquote><figcaption><b>{who}</b><a href="{link}" target="_blank" rel="noopener">{where}</a></figcaption></figure>'
+def story(text, who, where, link):
+    """A review in our own words, not in quotation marks."""
+    return f'<figure class="quote told"><p>{text}</p><figcaption><b>{who}</b><a href="{link}" target="_blank" rel="noopener">Read the full {where}</a></figcaption></figure>'
+REVIEWS = ('<div class="quotes">'
+  + quote('He created a fantastic product that was exactly what I asked for', 'Larisa Krichevsky', 'Google review', GOOGLE)
+  + story('Came to us with an idea for a college recruiting app and no coding background. The review describes plain-language explanations of every choice, honest pushback when a request wouldn’t work, and a smooth path into the App Store.', 'Elliot Mark Leonard', 'Google review', GOOGLE)
+  + '</div>'
+  + f'<p class="rated"><b>5.0 on Google</b> from 5 reviews and <b>5.0 on Yelp</b> from 2, as of December 2026. <a href="{GOOGLE}" target="_blank" rel="noopener">See Google</a> · <a href="{YELP}" target="_blank" rel="noopener">See Yelp</a></p>')
+
+SERVICES = [('Services', '/services/')]
+WORK = [('Work', '/work/')]
+PROCESS = '<ol class="plain-steps"><li><b>Scope, week 1.</b> A call, then a written scope with features, platforms and a fixed quote.</li><li><b>Design, weeks 2–3.</b> Clickable prototypes you can hold on your own phone before any code is written.</li><li><b>Build, in two-week sprints.</b> You get a working test build at the end of every sprint.</li><li><b>Launch.</b> We prepare the store listings, submit for review and release.</li><li><b>Grow.</b> OS updates, new features and analytics after launch.</li></ol>'
+
+PAGES = [
+dict(slug='services', crumb='Services', title='App Development Services | iOS, Android, AI & Backend | Moblicode',
+ desc='iOS and Android app development, AI features, backends, games and internal business apps from one US-based team with nearly two decades of experience.',
+ h1='App development services, from first sketch to store listing.',
+ lede='Most projects need more than an app. They need a backend, an admin tool, a store launch and someone to keep it running. We do all of it, so you deal with one team.',
+ body=sec('What we build', cards(
+  ('iPhone and iPad apps','Native apps in Swift and SwiftUI that feel at home on Apple devices.','/ios-app-development/'),
+  ('Android apps','Kotlin and Jetpack Compose apps that work across phones and tablets of every size.','/android-app-development/'),
+  ('Internal business apps','Private apps and web portals that replace spreadsheets, paper forms and disconnected tools.','/business-app-development/'),
+  ('AI features','Chat assistants, camera and vision features, and on-device AI, in a new app or the one you have.','/ai-app-development/'),
+  ('Backend and APIs','Databases, APIs, sign-in, notifications and admin dashboards, hosted and monitored.','/backend-development/'),
+  ('Games','2.5D and 3D games for iPhone and iPad with tight, responsive controls.','/game-development/')))
+ + sec('How to tell which one you need', ps('<b>You’re selling to the public.</b> Start with <a href="/ios-app-development/">iOS</a>, <a href="/android-app-development/">Android</a> or both. If people need accounts, or need to see the same information on two devices, you’ll also need a <a href="/backend-development/">backend</a>.',
+  '<b>You’re fixing how your team works.</b> Look at <a href="/business-app-development/">internal business apps</a>. These often don’t need to be in the public App Store at all.',
+  '<b>You already have an app.</b> We can add features, bring it up to date with current iOS and Android versions, or add <a href="/ai-app-development/">AI</a> where it earns its place.'), True)
+ + sec('How a project runs', PROCESS),
+ faqs=[('Do you handle everything, or just the app?','Everything: scope, design, iOS and Android apps, backend, admin tools, and App Store and Google Play submission. If you already have designers or developers, we can take one part.'),
+  ('Can you take over an app someone else built?','Usually. We start by reviewing the code and the store accounts, then tell you plainly whether it’s better to repair it or rebuild parts of it.')],
+ related=[('How much does it cost and how long does it take?','/faq/'),('See apps we’ve built','/work/')]),
+
+dict(slug='ios-app-development', crumb='iOS apps', parents=SERVICES, service='iOS app development', title='iOS App Development in Los Angeles | iPhone & iPad | Moblicode',
+ desc='Custom iPhone and iPad app development in Swift and SwiftUI. Nearly two decades of experience, a fixed quote and a test build every two weeks.',
+ h1='iPhone and iPad app development', lede='Native apps in Swift and SwiftUI, built by a team with nearly two decades of experience.',
+ body=sec('Why native', ps('A native app is written in Apple’s own language with Apple’s own tools. In practice that means it opens quickly, scrolls smoothly, works with the camera, notifications and Face ID without workarounds, and is ready for new versions of iOS sooner.',
+  'It isn’t always the right answer. If your idea is really a website, or a simple form your staff fill in once a week, we’ll say so before you spend money on an app.'))
+ + sec('What we can build into it', ul('Sign in with Apple, Google or your own company accounts','Subscriptions and in-app purchases','Push notifications that people don’t turn off','Offline use that catches up when the signal returns','Maps, location and camera features','Layouts designed for iPad, not stretched to fit it','<a href="/ai-app-development/">On-device AI</a> with Apple Foundation Models'), True)
+ + sec('Getting through App Review', ps('Apple rejects apps for reasons that are easy to avoid if you plan for them: a missing way to delete an account, unclear privacy answers, a sign-in the reviewer can’t use, payments that go around Apple’s rules. We design with those rules in mind from the first week, so review isn’t where you discover them.','We also write the store listing, prepare the screenshots and answer Apple if they have questions.'))
+ + sec('iOS work', cards(('MyTSA','The official TSA app, with checkpoint wait times and a “Can I Bring?” search.','/work/mytsa/'),('RecruitFluency','Native SwiftUI app connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','A physics-driven iPad game.','/work/gravball/')), True),
+ faqs=[('Do I need my own Apple Developer account?','Yes, and it should be in your name or your company’s. That way you own the app and its reviews. We help you set it up.'),
+  ('Should I launch on iPhone first or iPhone and Android together?','It depends on who your users are. Launching on one platform first costs less and lets you learn before building the second. If your users are a team with mixed phones, you’ll want both from the start.'),
+  ('Will my app work on iPad?','If we plan for it. An iPad layout takes extra design work, so we decide in the scope whether your users need it.')],
+ related=[('Android app development','/android-app-development/'),('What an app costs','/faq/')]),
+
+dict(slug='android-app-development', crumb='Android apps', parents=SERVICES, service='Android app development', title='Android App Development in Los Angeles | Kotlin | Moblicode',
+ desc='Custom Android app development in Kotlin and Jetpack Compose, tested across phones and tablets and released on Google Play. Fixed quote, US-based team.',
+ h1='Android app development', lede='Kotlin and Jetpack Compose apps that hold up on the phones people really own, from the newest models to older, smaller ones.',
+ body=sec('The hard part of Android is variety', ps('iPhones come in a handful of sizes. Android phones come from many makers, with different screens, cameras, battery savers and versions of Android. An app that looks right on one can be cramped or slow on another.','We build layouts that adapt, test on small and large screens, and check the things that commonly break: notifications held back by battery savers, permissions that changed between versions, and text enlarged for easier reading.'))
+ + sec('What we can build into it', ul('Phone and tablet layouts from one codebase','Sign-in with Google or your own company accounts','Subscriptions through Google Play','Push notifications through Firebase','Offline use and background sync','Private distribution for company devices','<a href="/ai-app-development/">On-device AI</a> with Gemini Nano on supported phones'), True)
+ + sec('Google Play, handled', ps('Google asks for a data safety form, a privacy policy, content ratings and, for some new accounts, a period of testing before release. We tell you up front which of these apply so launch day isn’t delayed by paperwork.'))
+ + sec('Android work', cards(('RecruitFluency','Jetpack Compose app with a matching iOS app and shared backend.','/work/recruitfluency/'),('Launch to Wellness','Mental-health support app on iOS and Android.','/work/launch-to-wellness/')), True),
+ faqs=[('Can you build Android and iPhone at the same time?','Yes. The two apps share one backend and one design, so the second platform costs less than the first.'),
+  ('Do you use Flutter or React Native?','Our phone apps are usually native, because they last longer and feel better. We have used Flutter for admin tools, where one codebase matters more than polish.'),
+  ('Can an app be only for our staff?','Yes. Android apps can be shared privately without a public Google Play listing. See <a href="/business-app-development/">internal business apps</a>.')],
+ related=[('iOS app development','/ios-app-development/'),('Backend development','/backend-development/')]),
+
+dict(slug='business-app-development', crumb='Business apps', parents=SERVICES, service='Internal business app development', title='Custom Business App Development in Los Angeles | Moblicode',
+ desc='Private apps and web portals that replace spreadsheets, paper forms and disconnected tools. Field service, scheduling, inventory, inspections and more.',
+ h1='Custom apps that replace spreadsheets and paperwork', lede='If your business runs on a shared spreadsheet, a group text and a clipboard, there’s probably a small, private app that would do the job better.',
+ body=sec('Signs you’ve outgrown the spreadsheet', ul('Two people edit the same file and someone’s changes vanish','Staff in the field call the office to ask what the office already knows','The same details get typed into three places','You find out about a problem days after it happened','Only one person understands how the file works'))
+ + sec('What these apps do', cards(('Field service and inspections','Jobs, checklists, photos and signatures, captured on site and working without a signal.',''),('Scheduling and dispatch','Who is going where, updated for everyone at once.',''),('Inventory and assets','What you have, where it is and who took it.',''),('Employee portals','Documents, requests and announcements in one place.',''),('Sales and CRM dashboards','Leads, quotes and follow-ups without a system built for a company ten times your size.',''),('Approvals','Requests that reach the right person and leave a record.','')), True)
+ + sec('Start small', ps('You don’t need to replace everything at once. The best first version usually fixes the one process that wastes the most time each week. Once people use it, you’ll know what the second version should do.','That also keeps the first bill smaller and proves the idea before you commit to more.'))
+ + sec('Custom, or off the shelf?', ps('If a ready-made product does what you need at a fair price, buy it. Custom makes sense when you’d have to change how you work to suit the software, when you’re paying for several tools that don’t talk to each other, or when per-person fees grow faster than your business.'), True),
+ faqs=[('Does it have to be in the App Store?','No. Apps for your own team can be distributed privately, and a web portal needs no install at all.'),
+  ('Can staff sign in with their existing work accounts?','Yes, we can connect sign-in to your company accounts, so people who leave lose access when their account is closed.'),
+  ('Can you bring in our existing data?','Usually. Most teams start from spreadsheets, and we import those as part of the launch.'),
+  ('Who owns the app and the data?','Ownership is set out in the written agreement before work starts. Ask us about it on the first call.')],
+ related=[('Backend development','/backend-development/'),('App development in Los Angeles','/los-angeles-app-development/')]),
+
+dict(slug='ai-app-development', crumb='AI features', parents=SERVICES, service='AI app development', title='AI App Development | Chat, Vision & On-Device AI | Moblicode',
+ desc='Add AI to a new or existing iOS or Android app: chat assistants, camera and vision features, smart recommendations and private on-device AI.',
+ h1='AI features that earn their place in your app', lede='We’ve put a conversational AI guide into a live mental-health app. We know what works, what it costs to run, and when plain software is the better choice.',
+ body=sec('What AI is good at in an app', cards(('Answering questions','An assistant that knows your product, documents or policies and answers in plain language.',''),('Seeing','Reading a receipt, recognizing an object or checking a photo with the camera.',''),('Sorting and suggesting','Recommending the next item, tagging content, or drafting a reply for a person to approve.','')))
+ + sec('In the cloud or on the phone', ps('<b>Cloud AI</b> is more capable and works on any phone, but each request costs a little and needs a connection.','<b>On-device AI</b>, such as Apple Foundation Models and Gemini Nano, keeps data on the phone, works offline and has no per-use fee. It does less, and only newer phones support it.','Many apps use both: the phone for quick or private tasks, the cloud for harder ones.'), True)
+ + sec('Doing it responsibly', ul('The AI answers from your information, and says so when it doesn’t know','People can tell they’re talking to software','Private details are left out of requests wherever possible','Spending limits, so a busy day doesn’t become a surprise bill','A clear path to a human when it matters, especially in health'))
+ + sec('In production', cards(('Launch to Wellness','An AI chatbot that works as an on-demand mindfulness guide, alongside a community forum.','/work/launch-to-wellness/')), True),
+ faqs=[('Can you add AI to an app I already have?','Yes. A single, well-chosen feature is often the best start.'),('How much does AI cost to run?','It depends on the model and how often people use it. We estimate the monthly cost from your expected use before building, and set limits.'),('Will my users’ data train someone else’s AI?','That depends on the provider and its terms. We go through those terms with you when choosing one, and on-device AI avoids sending the data at all.')],
+ related=[('iOS app development','/ios-app-development/'),('Android app development','/android-app-development/')]),
+
+dict(slug='backend-development', crumb='Backend and APIs', parents=SERVICES, service='Backend and API development', title='Mobile App Backend & API Development | Moblicode',
+ desc='Databases, APIs, sign-in, push notifications and admin dashboards for iOS, Android and web apps. Built with NestJS, PostgreSQL and Firebase.',
+ h1='The backend behind your app', lede='The part users never see decides whether an app is fast, safe and easy to grow. We design the database, build the API and host it.',
+ body=sec('What a backend does', ps('When someone signs in on a new phone and everything is there, that’s the backend. It stores the data, decides who may see what, sends notifications and gives your team a way to manage it all.','If your app needs accounts, shared information or payments, it needs one.'))
+ + sec('What we build', cards(('Database design','Clear structure from the start, in PostgreSQL or Firebase, with safe ways to change it later.',''),('APIs','Documented REST and GraphQL endpoints that your apps and partners can rely on.',''),('Sign-in and security','Apple and Google sign-in, roles, rate limits and encrypted data.',''),('Real time and offline','Live updates, push notifications and sync that catches up on its own.',''),('Admin dashboards','A web tool for your team to manage users, content and orders.',''),('Hosting','Deployed, monitored and backed up on DigitalOcean, Vercel, Firebase and others.','')), True)
+ + sec('PostgreSQL or Firebase?', ps('<b>Firebase</b> gets a first version running quickly and is strong at live updates. <b>PostgreSQL</b> suits data with many connections between records, detailed reports and costs you want to predict.','We’ve used both in released apps: Firebase for <a href="/work/launch-to-wellness/">Launch to Wellness</a> and PostgreSQL for <a href="/work/recruitfluency/">RecruitFluency</a>.')),
+ faqs=[('Can you build a backend for an app we already have?','Yes, including moving from one you’ve outgrown.'),('What does hosting cost?','It depends on how many people use the app and what they store. We estimate it in the scope so it isn’t a surprise.'),('Who holds the hosting accounts?','We recommend they’re in your company’s name, with access for us, so you’re never locked out.')],
+ related=[('Internal business apps','/business-app-development/'),('RecruitFluency case study','/work/recruitfluency/')]),
+
+dict(slug='game-development', crumb='Games', parents=SERVICES, service='Mobile game development', title='iPhone & iPad Game Development | Moblicode',
+ desc='2.5D and 3D game development for iPhone and iPad with SpriteKit, SceneKit and Metal. Physics, controls, art and App Store launch.',
+ h1='iPhone and iPad game development', lede='Small, well-made games with controls that feel right. We handle the physics, the art direction and the App Store launch.',
+ body=sec('Feel comes first', ps('Players forgive simple graphics. They don’t forgive controls that lag. We build a rough, playable version early and tune how it moves before adding levels, menus or art.','You’ll be playing it on your own device within the first sprints, which is the only honest way to find out whether it’s fun.'))
+ + sec('What we work with', ul('SpriteKit for 2D and 2.5D games','SceneKit and Metal for 3D worlds','Physics, scoring, levels and difficulty curves','Menus, logos and in-game art','In-app purchases and leaderboards'), True)
+ + sec('A game we made', cards(('Gravball HD','A physics-driven iPad game with timed levels that get steadily harder, running at 60 frames a second.','/work/gravball/'))),
+ faqs=[('Can you make a game for Android too?','Our game tools are Apple’s, so iPhone and iPad are where we’re strongest. If you need both, tell us early, because it changes the tools we’d choose.'),('Can you work from my sketches?','Yes. A rough sketch and a description of how it should feel is a good start.')],
+ related=[('iOS app development','/ios-app-development/'),('All our work','/work/')]),
+
+dict(slug='los-angeles-app-development', crumb='Los Angeles', service='Mobile app development in Los Angeles', title='App Developer in Los Angeles & San Fernando Valley | Moblicode',
+ desc='Los Angeles app developer serving the San Fernando Valley and beyond. Native iOS and Android apps, business tools and backends. Rated 5.0 on Google.',
+ h1='App development in Los Angeles and the San Fernando Valley', lede='Moblicode is a local app developer for businesses and founders across Los Angeles. You talk to the people who build your app, in your own time zone.',
+ body=sec('Why work with someone local', ps('Apps go wrong in the gaps between messages. When you share a time zone, a question gets answered the same day and a misunderstanding costs an hour instead of a week.','You also get plain answers about what’s worth building. Clients mention it in our <a href="/reviews/">reviews</a>.'))
+ + sec('Who we can help', cards(('Local businesses','Contractors, clinics, distributors and service companies replacing paperwork with <a href="/business-app-development/">a private app</a>.',''),('First-time founders','People with an idea and no technical background who need someone to explain the choices.',''),('Teams with an app already','Companies that need new features, a rescue, or a version for the other platform.','')), True)
+ + sec('Where we work', ps('We serve Los Angeles and the San Fernando Valley, including Sherman Oaks, Encino, Van Nuys, Woodland Hills, Northridge, Burbank and Glendale. Most of the work happens over calls and shared test builds, so we also work with clients elsewhere in the United States.'))
+ + sec('What clients say', '{{REVIEWS}}', True) + sec('How a project runs', PROCESS),
+ faqs=[('Do you work with clients outside Los Angeles?','Yes, across the United States.'),('What does a first call cover?','What you want to build, who it’s for, what you’ve tried already and what a sensible first version looks like. It’s free.'),('How do I compare app developers?','Ask to try an app they’ve released, ask who will write the code, get the scope in writing, and make sure the store and hosting accounts are in your name.')],
+ related=[('Our services','/services/'),('See apps we’ve built','/work/')]),
+
+dict(slug='industries', crumb='Industries', title='Industries We Build Apps For | Health, Sports, Travel | Moblicode',
+ desc='App development for health and wellness, sports, travel and government, field services and startups, with examples of released apps.',
+ h1='Industries we build apps for', lede='Every field has its own rules and habits. Here’s what we plan for in each, with released apps where we have them.',
+ body=sec('Health and wellness', ps('People open these apps on hard days, so calm design and privacy matter more than features. We plan early for who can see what, what an AI should never answer, and how someone reaches a person. If your app will handle protected health information, raise it on the first call, because it affects hosting, contracts and cost.','See <a href="/work/launch-to-wellness/">Launch to Wellness</a>, a mental-health support app with an AI mindfulness guide.'))
+ + sec('Sports and recruiting', ps('Athletes, parents, coaches and clubs each need a different view of the same information, and recruiting has contact rules that software has to respect.','See <a href="/work/recruitfluency/">RecruitFluency</a>, a soccer recruiting platform whose outreach follows NCAA contact windows.'), True)
+ + sec('Travel and government', ps('Public apps have to work for everyone: older phones, poor airport signal, larger text and screen readers.','See <a href="/work/mytsa/">MyTSA</a>, the official Transportation Security Administration app.'))
+ + sec('Field services and operations', ps('Crews need large buttons, few steps and an app that keeps working in a basement. The office needs to see it the moment it’s done. See what we build in <a href="/business-app-development/">internal business apps</a>.'), True)
+ + sec('Startups', ps('The first version should test the riskiest part of the idea, not include every feature. We help you decide what to leave out, and build it so you can add the rest later without starting again.')),
+ faqs=[('My industry isn’t listed. Is that a problem?','No. We learn how your business works during the scope. What matters most is that you know your customers.')],
+ related=[('Our work','/work/'),('Our services','/services/')]),
+
+dict(slug='work', crumb='Work', title='Our Work | iOS & Android App Case Studies | Moblicode',
+ desc='Case studies of apps by Moblicode: MyTSA, Launch to Wellness, RecruitFluency and the iPad game Gravball HD.',
+ h1='Apps we’ve worked on', lede='A federal travel app, an AI wellness companion, a recruiting platform and a game. Each one is a different kind of problem.',
+ body=sec('Case studies', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
+ + sec('What clients say', '{{REVIEWS}}', True), related=[('Our services','/services/'),('Industries','/industries/')]),
+
+dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study | iOS | Moblicode',
+ desc='MyTSA is the official Transportation Security Administration app: checkpoint wait times, airport delays and a “Can I Bring?” search.',
+ h1='MyTSA: answers for travelers, before the checkpoint', lede='The official Transportation Security Administration app for iPhone, with millions of downloads.',
+ body=sec('The problem', ps('Travelers ask the same questions every day: can I bring this, how long is the line, is my airport delayed? They ask while packing, in a cab, or already in the queue, so the answer has to be quick.') + shots(('mytsa-1','MyTSA Can I Bring search on iPhone'),('mytsa-2','MyTSA checkpoint wait times on iPhone')))
+ + sec('What the app does', ul('“Can I Bring?” search for carry-on and checked bags','Crowd-sourced and historical checkpoint wait times by airport, terminal, day and hour','FAA delay and weather status for favorite airports'), True)
+ + sec('What it shows', ps('An app for the general public has no training manual. The most-asked question goes first, search accepts ordinary words, and favorite airports save people from setting things up twice. Those habits carry over to every app we build.')),
+ related=[('iOS app development','/ios-app-development/'),('Travel and government apps','/industries/')]),
+
+dict(slug='work/launch-to-wellness', crumb='Launch to Wellness', parents=WORK, title='Launch to Wellness Case Study | AI Mental-Health App | Moblicode',
+ desc='How an iOS and Android mental-health support app combines treatment resources, a community forum and an AI mindfulness guide.',
+ h1='Launch to Wellness: support between appointments', lede='A mental-health support app for iOS and Android that connects clients with therapeutic resources and with each other.',
+ body=sec('The problem', ps('Support doesn’t only matter during office hours. Clients needed somewhere to turn at any time, a clear view of the programs available, and a way to support one another.') + shots(('wellness-3','Launch to Wellness treatment programs screen'),('wellness-2','Launch to Wellness team screen')))
+ + sec('What the app does', ul('An AI chatbot that works as an on-demand, conversational mindfulness guide','A community forum where clients can support one another','Information on programs and the people behind them','A Firebase backend for sign-in, storage and live updates'), True)
+ + sec('What it shows', ps('In health, an AI guide is one part of the support around a person, not a replacement for it. Here it sits beside real people and real programs. If you’re considering something similar, read <a href="/ai-app-development/">how we approach AI</a>.')),
+ related=[('AI app development','/ai-app-development/'),('Health and wellness apps','/industries/')]),
+
+dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='RecruitFluency Case Study | Sports Recruiting App | Moblicode',
+ desc='A soccer recruiting platform with native iOS and Android apps, web dashboards, a NestJS and PostgreSQL backend and automated coach outreach.',
+ h1='RecruitFluency: getting athletes seen by college coaches', lede='A soccer recruiting platform that connects high-school athletes with college coaches, on iPhone, Android and the web.',
+ body=sec('The problem', ps('A high-school athlete may need to contact a long list of college coaches, at the right time and within strict contact rules. By hand, that’s hours of email and guesswork.') + shots(('rfx-1','RecruitFluency athlete list'),('rfx-2','RecruitFluency athlete profile')))
+ + sec('What we built', ul('Native apps in SwiftUI and Jetpack Compose','A React dashboard for clubs and a Flutter admin portal','A NestJS and PostgreSQL backend hosted on DigitalOcean and Vercel','An outreach engine that emails thousands of coaches while following NCAA contact windows','Tiered subscriptions through RevenueCat'), True)
+ + sec('What it shows', ps('This is what “the whole thing” looks like: two phone apps, two web tools, one backend, payments and automated email, all sharing the same data. Putting the contact rules in the backend means every app follows them without anyone having to remember.')),
+ related=[('Backend development','/backend-development/'),('Sports apps','/industries/')]),
+
+dict(slug='work/gravball', crumb='Gravball HD', parents=WORK, title='Gravball HD Case Study | iPad Game Development | Moblicode',
+ desc='Gravball HD is a physics-driven iPad game with timed levels, rising difficulty and original art, running at 60 frames a second.',
+ h1='Gravball HD: a physics game made for iPad', lede='An atmospheric iPad game where gravity is the challenge and every level is against the clock.',
+ body=sec('The goal', ps('A game that’s easy to pick up and steadily harder to master, with controls that respond the instant you touch the screen.') + shots(('gravball-1','Gravball HD title screen on iPad')))
+ + sec('What we built', ul('Responsive touch controls and smooth physics at 60 frames a second','Timed levels with rising difficulty, an on-screen display and score tracking','A logo, menus and in-game art designed in-house'), True)
+ + sec('What it shows', ps('Games punish anything slow. The care that keeps a ball moving smoothly also keeps a long list scrolling smoothly in a business app.')),
+ related=[('Game development','/game-development/'),('iOS app development','/ios-app-development/')]),
+
+dict(slug='reviews', crumb='Reviews', title='Moblicode Reviews | Rated 5.0 on Google and Yelp',
+ desc='What clients say about working with Moblicode, a Los Angeles iOS and Android app developer rated 5.0 on Google and Yelp.',
+ h1='What clients say', lede='Real reviews from real clients, with links to the originals so you can check them.',
+ body=sec('Client reviews', '{{REVIEWS}}') + sec('What clients mention', ul('Choices explained in plain language','Honest advice, including when the answer is no','Quick, friendly communication','Work delivered on time and at a fair cost','A smooth App Store launch'), True)
+ + sec('Worked with us?', ps(f'A review helps other people decide. You can leave one on <a href="{GOOGLE}" target="_blank" rel="noopener">Google</a> or <a href="{YELP}" target="_blank" rel="noopener">Yelp</a>.')),
+ related=[('See the work','/work/'),('About Moblicode','/about/')]),
+
+dict(slug='about', crumb='About', title='About Moblicode | Los Angeles App Developers',
+ desc='Moblicode is a Los Angeles app developer with nearly two decades of experience building native apps, backends and business tools.',
+ h1='About Moblicode', lede='We’ve been building apps for nearly two decades. We’re based in the Los Angeles area and work with clients across the United States.',
+ body=sec('How we like to work', ps('<b>Plain language.</b> You should always understand what you’re paying for and why.','<b>Honest advice.</b> If an idea won’t work, or a cheaper route will do, we’ll tell you.','<b>Something to hold.</b> You try a prototype before we code, and a working build every two weeks after that.','<b>The business first.</b> Who will use it? How does it make or save money? Those answers shape what gets built.'))
+ + sec('Who you’ll talk to', ps('You’ll talk to the people building your app, from the first call through to launch. No account managers passing messages along.'), True)
+ + sec('What clients say', '{{REVIEWS}}'), related=[('Our work','/work/'),('Our services','/services/')]),
+
+dict(slug='faq', crumb='FAQ', title='App Development FAQ: Cost, Timeline & Process | Moblicode',
+ desc='Straight answers on what an app costs, how long it takes, who owns the code, App Store approval, and what to prepare before you call a developer.',
+ h1='App development questions, answered', lede='What people ask before starting a project. If yours isn’t here, call or send us a note.',
+ body=sec('What decides the cost of an app', ps('We don’t publish a price list, because two apps that sound alike can be very different to build. These are the things that move the number:') + ul('<b>Platforms.</b> iPhone, Android, web, or all three','<b>Accounts and shared data.</b> These need a backend','<b>Payments.</b> Subscriptions and refunds take care to get right','<b>Connections.</b> Linking to other systems depends on how good those systems are','<b>Design.</b> Standard components cost less than a custom look','<b>Offline use, live updates and AI.</b> Each adds work') + ps('You’ll get a fixed quote after a written scope, so you know the cost before the build begins.'))
+ + sec('What to have ready for a first call', ul('One sentence on the problem you’re solving','Who will use it, and roughly how many people','The three things it must do on day one','Apps you like, and what you like about them','A budget range, even a rough one, so we can suggest a version that fits'), True),
+ faqs=[('How long does it take to build an app?','Scope takes about a week and design about two. The build then runs in two-week sprints, and the number of sprints depends on the features. Your written scope includes a timeline.'),
+  ('I’m not technical. Is that a problem?','Not at all. You bring the knowledge of your customers. We explain the technical choices in plain language.'),
+  ('Will you sign an NDA?','Ask us on the first call. We’re happy to talk about how to protect your idea.'),
+  ('Who owns the code?','Ownership is written into the agreement before work starts. We recommend your store and hosting accounts are in your name.'),
+  ('What if Apple rejects my app?','We plan for the review rules from the start. If Apple does raise something, we fix it and resubmit.'),
+  ('What happens after launch?','iOS and Android change every year, so apps need regular updates. We can keep yours current and add features as you learn what users want.'),
+  ('Do I need an app, or would a website do?','If people will use it occasionally, a website is often enough. Apps are better for frequent use, notifications, the camera or working offline.')],
+ faq_title='Timelines, ownership and approval', related=[('Our services','/services/'),('App development in Los Angeles','/los-angeles-app-development/')]),
+]
