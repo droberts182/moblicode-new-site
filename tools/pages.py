@@ -3,7 +3,7 @@ GOOGLE = 'https://maps.google.com/?cid=10446737999217897795'
 YELP = 'https://www.yelp.com/biz/moblicode-san-fernando-valley-2'
 
 # Pixel sizes, so the page doesn’t jump while images load.
-SIZE = {'mytsa-1': (562, 800), 'mytsa-2': (589, 1200), 'wellness-2': (540, 1068), 'wellness-3': (652, 1200), 'rfx-1': (540, 1118), 'rfx-2': (667, 976), 'gravball-1': (1080, 808)}
+SIZE = {'mytsa-1': (562, 800), 'mytsa-2': (589, 1200), 'wellness-2': (540, 1068), 'wellness-3': (652, 1200), 'rfx-1': (540, 1118), 'rfx-2': (667, 976), 'gravball-1': (1080, 808), 'sober-1': (556, 1166), 'sober-2': (556, 1166)}
 
 def sec(title, inner, tinted=False):
     return f'<section class="pg-sec{" tinted" if tinted else ""}"><div class="wrap narrow"><h2>{title}</h2>{inner}</div></section>'
@@ -73,7 +73,7 @@ dict(slug='android-app-development', crumb='Android apps', parents=SERVICES, ser
  body=sec('The hard part of Android is variety', ps('iPhones come in a handful of sizes. Android phones come from many makers, with different screens, cameras, battery savers and versions of Android. An app that looks right on one can be cramped or slow on another.','We build layouts that adapt, test on small and large screens, and check the things that commonly break: notifications held back by battery savers, permissions that changed between versions, and text enlarged for easier reading.'))
  + sec('What we can build into it', ul('Phone and tablet layouts from one codebase','Sign-in with Google or your own company accounts','Subscriptions through Google Play','Push notifications through Firebase','Offline use and background sync','Private distribution for company devices','<a href="/ai-app-development/">On-device AI</a> with Gemini Nano on supported phones'), True)
  + sec('Google Play, handled', ps('Google asks for a data safety form, a privacy policy, content ratings and, for some new accounts, a period of testing before release. We tell you up front which of these apply so launch day isn’t delayed by paperwork.'))
- + sec('Android work', cards(('RecruitFluency','Jetpack Compose app with a matching iOS app and shared backend.','/work/recruitfluency/'),('Launch to Wellness','Mental-health support app on iOS and Android.','/work/launch-to-wellness/')), True),
+ + sec('Android work', cards(('RecruitFluency','Jetpack Compose app with a matching iOS app and shared backend.','/work/recruitfluency/'),('Launch to Wellness','Mental-health support app on iOS and Android.','/work/launch-to-wellness/'),('Sober Manager','Jetpack Compose app for running sober living homes, on Google Play.','/work/sober-manager/')), True),
  faqs=[('Can you build Android and iPhone at the same time?','Yes. The two apps share one backend and one design, so the second platform costs less than the first.'),
   ('Do you use Flutter or React Native?','Our phone apps are usually native, because they last longer and feel better. We have used Flutter for admin tools, where one codebase matters more than polish.'),
   ('Can an app be only for our staff?','Yes. Android apps can be shared privately without a public Google Play listing. See <a href="/business-app-development/">internal business apps</a>.')],
@@ -142,9 +142,9 @@ dict(slug='industries', crumb='Industries', title='Industry Apps: Health, Sports
  related=[('Our work','/work/'),('Our services','/services/')]),
 
 dict(slug='work', crumb='Work', title='iOS & Android App Case Studies | Our Work | Moblicode',
- desc='Case studies of iPhone, iPad and Android apps by Moblicode: the official MyTSA app, an AI wellness companion, a sports recruiting platform and an iPad game.',
+ desc='Case studies of iPhone, iPad and Android apps by Moblicode: MyTSA, an AI wellness companion, a sports recruiting platform, sober living software and a game.',
  h1='Featured work', lede='A closer look at a few of the apps we’ve worked on, from a federal travel app with millions of downloads to an AI wellness companion.',
- body=sec('A selection of our projects', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
+ body=sec('A selection of our projects', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Sober Manager','iOS, Android and web · Housing · AI. Runs sober living homes: beds, rent, staff logs and house chat.','/work/sober-manager/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
  + sec('What clients say', '{{REVIEWS}}', True), related=[('Our services','/services/'),('Industries','/industries/')]),
 
 dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study: Official TSA iPhone App | Moblicode',
@@ -170,6 +170,14 @@ dict(slug='work/recruitfluency', crumb='RecruitFluency', parents=WORK, title='Sp
  + sec('What we built', ul('Native apps in SwiftUI and Jetpack Compose','A React dashboard for clubs and a Flutter admin portal','A NestJS and PostgreSQL backend hosted on DigitalOcean and Vercel','An outreach engine that emails thousands of coaches while following NCAA contact windows','Tiered subscriptions through RevenueCat'), True)
  + sec('What it shows', ps('This is what “the whole thing” looks like: two phone apps, two web tools, one backend, payments and automated email, all sharing the same data. Putting the contact rules in the backend means every app follows them without anyone having to remember.')),
  related=[('Backend development','/backend-development/'),('Sports apps','/industries/')]),
+
+dict(slug='work/sober-manager', crumb='Sober Manager', parents=WORK, title='Sober Living Software Case Study: Sober Manager',
+ desc='How Sober Manager came together: native iPhone and Android apps, a web app and one backend that run beds, rent, staff logs and chat for sober living homes.',
+ h1='Sober Manager: a whole house run from one app', lede='Sober living management software for owners, house managers and residents, on iPhone, Android and the web.',
+ body=sec('The problem', ps('A sober living home has a lot to keep track of: who is in which bed, who has paid rent, who is home by curfew, and what happened on the last shift. When that lives in spreadsheets, group texts and paper logs, things get missed.') + shots(('sober-1','Sober Manager home screen for a house manager, showing beds filled and tonight’s curfew'),('sober-2','Sober Manager house chat on iPhone')))
+ + sec('What we built', ul('Native apps in SwiftUI and Jetpack Compose, and a React web app','A live board of every bed, with admissions, intake forms and move-ins','Online rent payments through Stripe','Shift notes, incident reports, chores, curfew and medication logs','A chat for each house, so nobody has to share a personal number','An AI assistant that answers plain-English questions about the houses'), True)
+ + sec('See it for yourself', ps('Visit <a href="https://www.sobermanager.com/">sobermanager.com</a>, or find it on <a href="https://play.google.com/store/apps/details?id=com.soberliving.management">Google Play</a>. The names in the screenshots here are made up.')),
+ related=[('Custom business apps','/business-app-development/'),('Our work','/work/')]),
 
 dict(slug='work/gravball', crumb='Gravball HD', parents=WORK, title='iPad Game Case Study: Gravball HD | Moblicode',
  desc='Gravball HD is a physics-driven iPad game with timed levels, rising difficulty and original art, running at 60 frames a second.',
