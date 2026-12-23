@@ -418,3 +418,4 @@ p+.ticks,.ticks+p{margin-top:16px}
 .hero .reviews{margin-top:4px}
 .foot-brand{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 @media (max-width:359px){.proof .wrap{grid-template-columns:1fr}}
+@media (min-width:700px){.two-up .pg-cards{grid-template-columns:1fr 1fr}}

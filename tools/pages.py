@@ -2,6 +2,8 @@
 GOOGLE = 'https://maps.google.com/?cid=10446737999217897795'
 YELP = 'https://www.yelp.com/biz/moblicode-san-fernando-valley-2'
 
+from details import table
+
 # Pixel sizes, so the page doesn’t jump while images load.
 SIZE = {'mytsa-1': (562, 800), 'mytsa-2': (589, 1200), 'wellness-2': (540, 1068), 'wellness-3': (652, 1200), 'rfx-1': (540, 1118), 'rfx-2': (667, 976), 'gravball-1': (1080, 808), 'sober-1': (556, 1166), 'sober-2': (556, 1166)}
 
@@ -250,21 +252,33 @@ dict(slug='app-store-submission', crumb='App release', parents=SERVICES, service
   ('What if the app is rejected?','We read the reason, fix the problem or explain our side to the reviewer, and submit again.')],
  related=[('iOS app development','/ios-app-development/'),('Android app development','/android-app-development/'),('Internal business apps','/business-app-development/')]),
 
-dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='AI-assisted app development', title='AI Development: Expert vs. Beginner With AI | Moblicode',
- desc='AI can write code for anyone. See what an experienced developer builds with it, what a beginner usually ends up with, and how to rescue an AI-built app.',
- h1='AI development: the same tools, very different results', lede='Anyone can now describe an app and watch AI write it. Turning that into something safe, reliable and ready for customers still takes someone who knows what to ask for and how to check the answer.',
- body=sec('What each can build with AI', '{{AI_TABLE}}' + ps('These are typical outcomes. Some beginners go on to build excellent software, and an expert who doesn’t check AI’s work can ship a mess. The difference is knowing what good looks like.'))
- + sec('What beginners can do well with AI', ps('Quite a lot, and we encourage it. If you’re new to this, AI is a very good way to:') + ul('Turn an idea into a clickable demo you can show people','Build a simple website or a calculator','Make a small tool for yourself, where a mistake costs nothing','Learn how software fits together','Work out what you want before paying anyone') + ps('A rough AI-built demo is one of the most useful things you can bring to a first call. It answers questions a written description can’t.'))
+dict(slug='ai-development', crumb='AI development', parents=SERVICES, service='AI-assisted app development', title='AI App Development: Why a Developer Still Wins | Moblicode',
+ desc='AI can write code for anyone, but research shows experienced developers gain the most from it. See why, what goes wrong without one, and how we can help.',
+ h1='AI made building apps faster. Experience makes them work.', lede='You could ask AI to build your app yourself. Or you could have someone with nearly two decades in software use the same tools for you, knowing what to ask for, what to reject and what your customers will do to it.',
+ body=sec('What each can build with AI', '{{AI_TABLE}}' + ps('These are typical outcomes. A developer who doesn’t check AI’s work can ship a mess too. The difference is knowing what good looks like.'))
+ + sec('What the research says', '<div class="two-up">' + cards(
+  ('Experience is what pays off','A study of code from about 170,000 GitHub users linked AI use to higher output, and nearly all of the gain went to experienced programmers. For those with under six years on GitHub, it found no significant effect. <a href="https://arxiv.org/abs/2506.08945" target="_blank" rel="noopener">Read the source</a>',''),
+  ('Working code isn’t always safe code','In Veracode’s 2026 tests, about 44% of AI coding tasks produced a risky security flaw, even though the code itself was almost always written in valid form. <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/" target="_blank" rel="noopener">Read the source</a>',''),
+  ('It’s easy to feel too sure','In a Stanford experiment, people using an AI assistant wrote less secure code and were more likely to believe it was secure. Those who trusted it less did better. <a href="https://arxiv.org/abs/2211.03622" target="_blank" rel="noopener">Read the source</a>',''),
+  ('Professionals stay in charge','Researchers who watched experienced developers work with AI found that they plan first, check what comes back, and don’t consider it suited to complex tasks. <a href="https://arxiv.org/abs/2512.14012" target="_blank" rel="noopener">Read the source</a>',''))
+  + '</div><p class="rated">The first study shows a link, not proof of cause, and counts code contributions, not quality. Veracode sells security tools. The Stanford experiment had 47 participants and used an older AI model.</p>', True)
+ + sec('The same request, asked two ways', ps('AI answers the question it’s given. These examples show how much depends on who’s asking.') + table(('The goal','Someone new might ask','A developer would ask for'),
+  ('Sign-in','“Add a login page”','Sign-in with password reset, limits on repeated guesses, sessions that expire, and a server that checks what each person may see'),
+  ('Payments','“Let people pay by card”','Payments confirmed by the provider before an order is marked paid, no double charges on a second tap, and a way to refund'),
+  ('Photos','“Let users upload pictures”','Size limits, compression, private storage, removal of location data, and uploads that resume after losing signal'),
+  ('Speed','“Make it faster”','Measurements first, then a fix for the one slow database query that’s causing it')) + ps('The developer’s version isn’t cleverer wording. It comes from having seen what happens when those details are missing.'))
  + sec('What an experienced developer adds', cards(
   ('The right question','Knowing to ask what happens when two people book the same slot, or a payment goes through but the confirmation doesn’t.',''),
   ('A sound structure','Deciding how data and features fit together before any code is written, so the tenth feature is as easy to add as the first.',''),
   ('A critical eye','Reading what AI produced and spotting code that looks right and isn’t.',''),
   ('Real testing','Trying old phones, weak signal, large text, odd input and people who do things in the wrong order.',''),
   ('Safe handling of data','Making sure one customer can never see another’s information, and that secret keys stay secret.',''),
-  ('Responsibility','Being there when something breaks after launch, and understanding the code well enough to fix it.',''))),
+  ('Responsibility','Being there when something breaks after launch, and understanding the code well enough to fix it.','')), True),
  faqs=[('Can I build an app myself with AI?','You can build a prototype, and sometimes a simple finished app. If it will hold customer data, take payments or run part of your business, have an experienced developer review it before launch.'),
+  ('Why pay a developer if AI writes the code?','Writing code was never the whole job. You’re paying for someone to decide what should be built, catch what AI gets wrong, test it properly, get it into the stores and answer for it afterward.'),
   ('Does AI make hiring a developer cheaper?','It can shorten some of the work, especially routine code and first drafts. Planning, testing, security and store release still take time. Your quote is based on the written scope.'),
   ('Can you fix an app I made with an AI tool?','Often, yes. We review the code first, then tell you which parts can stay and which are safer to rebuild.'),
+  ('Will Apple accept an app made with AI?','Using AI to help write an app isn’t a reason for rejection by itself. Apple does reject apps that are incomplete, crash, or offer little beyond a repackaged website, and it has specific rules for apps made with templates and app generators.'),
   ('Do you use AI in your own work?','Yes, where it helps. A developer is responsible for everything that goes into your app, whoever or whatever wrote the first draft.')],
  related=[('AI features for your app','/ai-app-development/'),('What decides the cost of an app','/faq/'),('App release','/app-store-submission/')]),
 ]
