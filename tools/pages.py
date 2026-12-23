@@ -143,8 +143,8 @@ dict(slug='industries', crumb='Industries', title='Industry Apps: Health, Sports
 
 dict(slug='work', crumb='Work', title='iOS & Android App Case Studies | Our Work | Moblicode',
  desc='Case studies of iPhone, iPad and Android apps by Moblicode: the official MyTSA app, an AI wellness companion, a sports recruiting platform and an iPad game.',
- h1='Apps we’ve worked on', lede='A federal travel app, an AI wellness companion, a recruiting platform and a game. Each one is a different kind of problem.',
- body=sec('Case studies', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
+ h1='Featured work', lede='A closer look at a few of the apps we’ve worked on, from a federal travel app with millions of downloads to an AI wellness companion.',
+ body=sec('A selection of our projects', cards(('MyTSA','iOS · Travel · Government. Wait times and answers for air travelers, with millions of downloads.','/work/mytsa/'),('Launch to Wellness','iOS and Android · Health · AI. Support, resources and an AI mindfulness guide.','/work/launch-to-wellness/'),('RecruitFluency','iOS, Android and web · Sports. Connecting high-school athletes with college coaches.','/work/recruitfluency/'),('Gravball HD','iPad · Game. Physics, timed levels and original art.','/work/gravball/')))
  + sec('What clients say', '{{REVIEWS}}', True), related=[('Our services','/services/'),('Industries','/industries/')]),
 
 dict(slug='work/mytsa', crumb='MyTSA', parents=WORK, title='MyTSA App Case Study: Official TSA iPhone App | Moblicode',
@@ -187,9 +187,10 @@ dict(slug='reviews', crumb='Reviews', title='Moblicode Reviews: Rated 5.0 on Goo
  related=[('See the work','/work/'),('About Moblicode','/about/')]),
 
 dict(slug='about', crumb='About', title='About Moblicode | Los Angeles App Developers',
- desc='Moblicode is a Los Angeles app developer with nearly two decades of experience building native apps, backends and business tools.',
- h1='About Moblicode', lede='We’ve been building apps for nearly two decades. We’re based in the Los Angeles area and work with clients across the United States.',
- body=sec('How we like to work', ps('<b>Plain language.</b> You should always understand what you’re paying for and why.','<b>Honest advice.</b> If an idea won’t work, or a cheaper route will do, we’ll tell you.','<b>Something to hold.</b> You try a prototype before we code, and a working build every two weeks after that.','<b>The business first.</b> Who will use it? How does it make or save money? Those answers shape what gets built.'))
+ desc='Meet Moblicode, a Los Angeles app developer founded by a Georgia Tech graduate with a computer science background and nearly two decades in mobile apps.',
+ h1='Nearly two decades of building apps. Now let’s build yours.', lede='You know your business. We know how to turn it into an app that wins customers, saves your team time and earns its place on people’s phones.',
+ body=sec('Meet the founder', ps('Moblicode’s founder is a Georgia Tech graduate with a background in computer science who has spent nearly two decades in mobile app development, building apps for companies before starting this one.','That experience goes into every project: honest advice on what’s worth building, a design your customers understand right away, and an app that’s fast, reliable and ready for the App Store and Google Play.','You’ll have a fixed quote before we start, and a working version to try every two weeks. No technical background needed. We’re based in the Los Angeles area and work with clients across the United States.'))
+ + sec('How we like to work', ps('<b>Plain language.</b> You should always understand what you’re paying for and why.','<b>Honest advice.</b> If an idea won’t work, or a cheaper route will do, we’ll tell you.','<b>Something to hold.</b> You try a prototype before we code, and a working build every two weeks after that.','<b>The business first.</b> Who will use it? How does it make or save money? Those answers shape what gets built.'))
  + sec('Who you’ll talk to', ps('You’ll talk to the people building your app, from the first call through to launch. No account managers passing messages along.'), True)
  + sec('What clients say', '{{REVIEWS}}'), related=[('Our work','/work/'),('Our services','/services/')]),
 
