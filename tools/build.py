@@ -96,7 +96,7 @@ def page(p):
 {body}
 {faq}
 {related}
-<section class="pg-end"><div class="wrap narrow"><h2>Tell us what you want to build.</h2><p class="lede">The first conversation is free. After it, you get a written scope and a fixed quote.</p><div class="pg-cta"><a class="btn" href="/#contact">Start a project</a></div></div></section>
+<section class="pg-end"><div class="wrap narrow"><h2>Tell us what you want to build.</h2><p class="lede">Our prices are competitive and fair, and the first conversation is free. After it, you get a written scope and a fixed quote.</p><div class="pg-cta"><a class="btn" href="/#contact">Start a project</a></div></div></section>
 </main>
 {footer}
 <script src="/assets/reveal.js?v=1" defer></script>
