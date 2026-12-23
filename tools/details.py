@@ -343,15 +343,15 @@ MORE_FAQ = {
 
 # The "Keep reading" links. A page not listed here uses its own from pages.py.
 RELATED = {
- 'services': [('Why build an app', '/why-build-a-mobile-app/'), ('What an app costs', '/faq/'), ('App case studies', '/work/'), ('Industries we build for', '/industries/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
+ 'services': [('Why Build An App', '/why-build-a-mobile-app/'), ('What an app costs', '/faq/'), ('App case studies', '/work/'), ('Industries we build for', '/industries/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
  'ios-app-development': [('Android app development', '/android-app-development/'), ('App Store submission', '/app-store-submission/'), ('App backend development', '/backend-development/'), ('iPad game development', '/game-development/'), ('What an app costs', '/faq/')],
  'android-app-development': [('iOS and Mac app development', '/ios-app-development/'), ('Google Play submission', '/app-store-submission/'), ('App backend development', '/backend-development/'), ('Sports recruiting app case study', '/work/recruitfluency/'), ('What an app costs', '/faq/')],
- 'business-app-development': [('Business software case study: Sober Manager', '/work/sober-manager/'), ('Private app distribution', '/app-store-submission/'), ('App backend development', '/backend-development/'), ('Industries we build for', '/industries/'), ('Why build an app', '/why-build-a-mobile-app/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
+ 'business-app-development': [('Business software case study: Sober Manager', '/work/sober-manager/'), ('Private app distribution', '/app-store-submission/'), ('App backend development', '/backend-development/'), ('Industries we build for', '/industries/'), ('Why Build An App', '/why-build-a-mobile-app/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
  'ai-app-development': [('Building an app with AI: expert or beginner?', '/ai-development/'), ('AI mental-health app case study', '/work/launch-to-wellness/'), ('App backend development', '/backend-development/'), ('iOS app development', '/ios-app-development/'), ('Android app development', '/android-app-development/')],
  'backend-development': [('Custom business apps', '/business-app-development/'), ('Sports recruiting platform case study', '/work/recruitfluency/'), ('AI features for apps', '/ai-app-development/'), ('iOS app development', '/ios-app-development/'), ('Android app development', '/android-app-development/')],
  'game-development': [('Gravball HD case study', '/work/gravball/'), ('iOS app development', '/ios-app-development/'), ('App Store submission', '/app-store-submission/'), ('What an app costs', '/faq/')],
  'los-angeles-app-development': [('iOS app development', '/ios-app-development/'), ('Android app development', '/android-app-development/'), ('Custom business apps', '/business-app-development/'), ('App case studies', '/work/'), ('Client reviews', '/reviews/')],
- 'industries': [('Custom business apps', '/business-app-development/'), ('Why build an app', '/why-build-a-mobile-app/'), ('App case studies', '/work/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
+ 'industries': [('Custom business apps', '/business-app-development/'), ('Why Build An App', '/why-build-a-mobile-app/'), ('App case studies', '/work/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
  'work': [('App development services', '/services/'), ('Industries we build for', '/industries/'), ('Client reviews', '/reviews/'), ('What an app costs', '/faq/')],
  'work/mytsa': [('iOS app development', '/ios-app-development/'), ('Travel and government apps', '/industries/'), ('Next: Launch to Wellness', '/work/launch-to-wellness/')],
  'work/launch-to-wellness': [('AI features for apps', '/ai-app-development/'), ('Health and wellness apps', '/industries/'), ('Next: RecruitFluency', '/work/recruitfluency/')],
@@ -360,5 +360,5 @@ RELATED = {
  'work/gravball': [('iPhone and iPad game development', '/game-development/'), ('iOS app development', '/ios-app-development/'), ('Next: MyTSA', '/work/mytsa/')],
  'reviews': [('App case studies', '/work/'), ('About Moblicode', '/about/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
  'about': [('App case studies', '/work/'), ('App development services', '/services/'), ('Client reviews', '/reviews/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
- 'faq': [('Why build an app', '/why-build-a-mobile-app/'), ('App development services', '/services/'), ('App Store and Google Play submission', '/app-store-submission/'), ('Building an app with AI', '/ai-development/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
+ 'faq': [('Why Build An App', '/why-build-a-mobile-app/'), ('App development services', '/services/'), ('App Store and Google Play submission', '/app-store-submission/'), ('Building an app with AI', '/ai-development/'), ('App developer in Los Angeles', '/los-angeles-app-development/')],
 }

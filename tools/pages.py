@@ -219,9 +219,9 @@ dict(slug='faq', crumb='FAQ', title='App Development FAQ: Cost, Timeline & Proce
   ('Do I need an app, or would a website do?','If people will use it occasionally, a website is often enough. Apps are better for frequent use, notifications, the camera or working offline.')],
  faq_title='Timelines, ownership and approval', related=[('Our services','/services/'),('App development in Los Angeles','/los-angeles-app-development/')]),
 
-dict(slug='why-build-a-mobile-app', crumb='Why build an app', title='Why Build a Mobile App? 10 Business Benefits | Moblicode',
+dict(slug='why-build-a-mobile-app', crumb='Why Build An App', title='Why Build An App? 10 Business Benefits | Moblicode',
  desc='Ten reasons businesses build mobile apps, from repeat customers and faster checkout to smoother operations, with real numbers and when not to build one.',
- h1='Why build a mobile app for your business?', lede='An app gives your customers a faster way to buy, book and get help, and gives you a direct line back to them. Here’s what a well-built one can do, from a developer who has been making them for nearly two decades.',
+ h1='Why Build An App', lede='An app gives your customers a faster way to buy, book and get help, and gives you a direct line back to them. Here’s what a well-built one can do, from a developer who has been making them for nearly two decades.',
  body=sec('Ten reasons businesses build an app', cards(
   ('1. Customers come back more often','Notifications, saved favorites and easy reordering give people a reason to return. Keeping a customer usually costs less than finding a new one.',''),
   ('2. Buying is easier','Saved details, Apple Pay and Google Pay turn a long checkout into a tap or two, so fewer people give up halfway.',''),
