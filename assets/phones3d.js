@@ -247,9 +247,9 @@
     mount(heroStage, heroCanvas, {
       fit: { w: 2.4, h: 2.49 }, camY: 0.55, tilt: 0.5, spinStartIndex: 2,
       devices: [
-        { src: 'assets/screen-wellness-info.png?v=6', aspect: 1040 / 2256, finish: 'natural', pos: [-0.76, -0.06, -0.45], ry: 0.42, phase: 0.0 },
-        { src: 'assets/screen-rfx.png?v=6',           aspect: 900 / 2017,  finish: 'black',   pos: [0.76, -0.12, -0.55],  ry: -0.42, phase: 2.1 },
-        { src: 'assets/screen-mytsa.png?v=6',         aspect: 1100 / 2355, finish: 'blue',    pos: [0, 0.04, 0.25],       ry: 0.0,  phase: 4.2 },
+        { src: 'assets/web/screen-wellness-info.webp', aspect: 1040 / 2256, finish: 'natural', pos: [-0.76, -0.06, -0.45], ry: 0.42, phase: 0.0 },
+        { src: 'assets/web/screen-rfx.webp',           aspect: 900 / 2017,  finish: 'black',   pos: [0.76, -0.12, -0.55],  ry: -0.42, phase: 2.1 },
+        { src: 'assets/web/screen-mytsa.webp',         aspect: 1100 / 2355, finish: 'blue',    pos: [0, 0.04, 0.25],       ry: 0.0,  phase: 4.2 },
       ],
     });
   }
